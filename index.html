@@ -673,7 +673,7 @@
           <div style="display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; color: var(--slate-600); background: var(--slate-50); border: 1px solid var(--slate-200); padding: 0.25rem 0.65rem; border-radius: 0.375rem;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--slate-400)" stroke-width="2"><path d="M8 2v4M16 2v4M3 10h18"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect></svg>
             <span>Mise à jour :</span>
-            <strong id="header-last-updated" style="color: var(--slate-900); font-weight: 700;">9 décembre 2026</strong>
+            <strong id="header-last-updated" style="color: var(--slate-900); font-weight: 700;">11 décembre 2026</strong>
           </div>
         </div>
         <!-- Menu Style Engrenage (Actions & Réglages) -->
@@ -722,6 +722,20 @@
               <div style="flex: 1;">
                 <div style="font-weight: 700; color: var(--slate-900); display: flex; align-items: center; gap: 0.35rem;">
                   <span>Coordonnées des capitaines</span>
+                  <span style="font-size: 0.55rem; background: #fef3c7; color: #b45309; border: 1px solid rgba(245, 158, 11, 0.3); padding: 0.05rem 0.25rem; border-radius: 0.2rem; font-weight: 800;">🔒 Mot de passe</span>
+                </div>
+                <div style="font-size: 0.65rem; color: var(--slate-500); font-weight: 500;">Courriels &amp; téléphones (Accès protégé)</div>
+              </div>
+            </button>
+
+            <!-- Coordonnées des Marcheurs Solo (Accès Sécurisé) -->
+            <button class="gear-item" onclick="closeGearMenu(); openSoloAuthModal();" role="menuitem" style="background: rgba(245, 158, 11, 0.04);">
+              <div class="gear-item-icon" style="background: #fef3c7; color: #b45309;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+              </div>
+              <div style="flex: 1;">
+                <div style="font-weight: 700; color: var(--slate-900); display: flex; align-items: center; gap: 0.35rem;">
+                  <span>Coordonnées des marcheurs solo</span>
                   <span style="font-size: 0.55rem; background: #fef3c7; color: #b45309; border: 1px solid rgba(245, 158, 11, 0.3); padding: 0.05rem 0.25rem; border-radius: 0.2rem; font-weight: 800;">🔒 Mot de passe</span>
                 </div>
                 <div style="font-size: 0.65rem; color: var(--slate-500); font-weight: 500;">Courriels &amp; téléphones (Accès protégé)</div>
@@ -812,17 +826,17 @@
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--blue-700)" stroke-width="2.5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
               # de participants
             </span>
-            <span id="kpi-participants-pct" style="font-size: 0.65rem; font-weight: 700; color: var(--blue-700); background: var(--blue-50); padding: 0.15rem 0.45rem; border-radius: 0.25rem;">7%</span>
+            <span id="kpi-participants-pct" style="font-size: 0.65rem; font-weight: 700; color: var(--blue-700); background: var(--blue-50); padding: 0.15rem 0.45rem; border-radius: 0.25rem;">8%</span>
           </div>
           <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0.25rem 0;">
             <div id="gauge-participants-container">
         <div style="position: relative; width: 115px; height: 72.5px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;">
           <svg width="115" height="68.5" viewBox="0 0 115 68.5" style="overflow: visible;">
             <path d="M 5.5 57.5 A 52 52 0 0 1 109.5 57.5" fill="none" stroke="#E2E8F0" stroke-width="11" stroke-linecap="round"></path>
-            <path d="M 5.5 57.5 A 52 52 0 0 1 109.5 57.5" fill="none" stroke="#0084FF" stroke-width="11" stroke-linecap="round" stroke-dasharray="163.36281798666926" stroke-dashoffset="151.2272943648024" style="transition: stroke-dashoffset 0.8s ease-out;"></path>
+            <path d="M 5.5 57.5 A 52 52 0 0 1 109.5 57.5" fill="none" stroke="#0084FF" stroke-width="11" stroke-linecap="round" stroke-dasharray="163.36281798666926" stroke-dashoffset="150.29379254773573" style="transition: stroke-dashoffset 0.8s ease-out;"></path>
           </svg>
           <div style="position: absolute; bottom: 0; display: flex; flex-direction: column; align-items: center;">
-            <span class="tabular-nums" style="font-size: 1.15rem; font-weight: 800; color: var(--slate-800); line-height: 1;">13</span>
+            <span class="tabular-nums" style="font-size: 1.15rem; font-weight: 800; color: var(--slate-800); line-height: 1;">14</span>
           </div>
         </div>
       </div>
@@ -840,17 +854,17 @@
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--blue-800)" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
               # d'équipes
             </span>
-            <span id="kpi-teams-pct" style="font-size: 0.65rem; font-weight: 700; color: var(--emerald-600); background: var(--emerald-50); padding: 0.15rem 0.45rem; border-radius: 0.25rem;">14%</span>
+            <span id="kpi-teams-pct" style="font-size: 0.65rem; font-weight: 700; color: var(--emerald-600); background: var(--emerald-50); padding: 0.15rem 0.45rem; border-radius: 0.25rem;">17%</span>
           </div>
           <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0.25rem 0;">
             <div id="gauge-teams-container">
         <div style="position: relative; width: 115px; height: 72.5px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;">
           <svg width="115" height="68.5" viewBox="0 0 115 68.5" style="overflow: visible;">
             <path d="M 5.5 57.5 A 52 52 0 0 1 109.5 57.5" fill="none" stroke="#E2E8F0" stroke-width="11" stroke-linecap="round"></path>
-            <path d="M 5.5 57.5 A 52 52 0 0 1 109.5 57.5" fill="none" stroke="#00509D" stroke-width="11" stroke-linecap="round" stroke-dasharray="163.36281798666926" stroke-dashoffset="140.02527256000224" style="transition: stroke-dashoffset 0.8s ease-out;"></path>
+            <path d="M 5.5 57.5 A 52 52 0 0 1 109.5 57.5" fill="none" stroke="#00509D" stroke-width="11" stroke-linecap="round" stroke-dasharray="163.36281798666926" stroke-dashoffset="135.35776347466881" style="transition: stroke-dashoffset 0.8s ease-out;"></path>
           </svg>
           <div style="position: absolute; bottom: 0; display: flex; flex-direction: column; align-items: center;">
-            <span class="tabular-nums" style="font-size: 1.15rem; font-weight: 800; color: var(--slate-800); line-height: 1;">5</span>
+            <span class="tabular-nums" style="font-size: 1.15rem; font-weight: 800; color: var(--slate-800); line-height: 1;">6</span>
           </div>
         </div>
       </div>
@@ -868,7 +882,7 @@
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--amber-600)" stroke-width="2.5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="m16 11 2 2 4-4"></path></svg>
               Marcheurs Solo
             </span>
-            <span id="kpi-solo-pct" style="font-size: 0.65rem; color: var(--slate-500); font-weight: 600;">15% du total</span>
+            <span id="kpi-solo-pct" style="font-size: 0.65rem; color: var(--slate-500); font-weight: 600;">14% du total</span>
           </div>
           <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0.6rem 0;">
             <span id="kpi-solo-count" class="tabular-nums" style="font-size: 2.25rem; font-weight: 900; color: var(--slate-900); line-height: 1;">2</span>
@@ -922,7 +936,7 @@
               </h3>
             </div>
             <div style="display: flex; align-items: center; gap: 0.45rem;">
-              <span id="top-contrib-count-badge" style="font-size: 0.7rem; background: var(--blue-50); color: var(--blue-700); font-weight: 700; padding: 0.15rem 0.45rem; border-radius: 9999px;">13 marcheurs</span>
+              <span id="top-contrib-count-badge" style="font-size: 0.7rem; background: var(--blue-50); color: var(--blue-700); font-weight: 700; padding: 0.15rem 0.45rem; border-radius: 9999px;">14 marcheurs</span>
               <button onclick="event.stopPropagation(); navigateToDetailedView('contributors');" class="btn" style="padding: 0.2rem 0.4rem; color: var(--blue-700); font-weight: 700;" title="Voir tous les contributeurs">
                 Tous <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 7h10v10M7 17 17 7"></path></svg>
               </button>
@@ -1080,7 +1094,7 @@
               </h3>
             </div>
             <div style="display: flex; align-items: center; gap: 0.45rem;">
-              <span id="top-teams-count-badge" style="font-size: 0.7rem; background: var(--blue-50); color: var(--blue-700); font-weight: 700; padding: 0.15rem 0.45rem; border-radius: 9999px;">5 équipes</span>
+              <span id="top-teams-count-badge" style="font-size: 0.7rem; background: var(--blue-50); color: var(--blue-700); font-weight: 700; padding: 0.15rem 0.45rem; border-radius: 9999px;">6 équipes</span>
               <button onclick="event.stopPropagation(); navigateToDetailedView('teams');" class="btn" style="padding: 0.2rem 0.4rem; color: var(--blue-700); font-weight: 700;" title="Voir toutes les équipes">
                 Toutes <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 7h10v10M7 17 17 7"></path></svg>
               </button>
@@ -1165,6 +1179,22 @@
             <td style="text-align: center; font-weight: 700; color: var(--slate-400);">5</td>
             <td style="font-weight: 700; color: var(--slate-900);">
               <div style="max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Les Anges de l'Amitié</div>
+            </td>
+            <td class="tabular-nums" style="text-align: center; font-weight: 700; color: var(--slate-700);">
+              <span style="display: inline-flex; align-items: center; gap: 0.2rem; background: var(--slate-100); padding: 0.15rem 0.4rem; border-radius: 0.25rem; font-size: 0.7rem;">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+                1
+              </span>
+            </td>
+            <td class="tabular-nums" style="text-align: right; font-weight: 900; color: var(--blue-700);">
+              0 $
+            </td>
+          </tr>
+        
+          <tr data-team="Les lueurs d'espoir" onclick="openTeamModalByElement(this)" style="cursor: pointer;" title="Cliquer pour afficher la composition">
+            <td style="text-align: center; font-weight: 700; color: var(--slate-400);">6</td>
+            <td style="font-weight: 700; color: var(--slate-900);">
+              <div style="max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Les lueurs d'espoir</div>
             </td>
             <td class="tabular-nums" style="text-align: center; font-weight: 700; color: var(--slate-700);">
               <span style="display: inline-flex; align-items: center; gap: 0.2rem; background: var(--slate-100); padding: 0.15rem 0.4rem; border-radius: 0.25rem; font-size: 0.7rem;">
@@ -1353,7 +1383,7 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue-700)" stroke-width="2.5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
                 Tous les contributeurs
               </h3>
-              <span id="all-contributors-count" style="font-size: 0.7rem; color: var(--slate-500);">13 enregistrements trouvés</span>
+              <span id="all-contributors-count" style="font-size: 0.7rem; color: var(--slate-500);">14 enregistrements trouvés</span>
             </div>
             <button class="btn btn-secondary" onclick="exportContributorsCSV()">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 15V3M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5"></path></svg>
@@ -1510,7 +1540,7 @@
             <td style="text-align: center; font-weight: 700; color: var(--slate-400);">11</td>
             <td style="font-weight: 700; color: var(--slate-900);">
               Georges
-              <span title="Porteur d'espoir" style="margin-left: 0.25rem; font-size: 0.6rem; background: #fef3c7; color: #b45309; border: 1px solid rgba(245, 158, 11, 0.35); padding: 0.08rem 0.3rem; border-radius: 0.2rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.18rem; vertical-align: middle;"><svg width="9" height="9" viewBox="0 0 24 24" fill="#f59e0b" stroke="#d97706" stroke-width="1.5" style="vertical-align: -0.5px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> Espoir</span>
+              <span title="Marcheur solo (individuel)" style="margin-left: 0.25rem; font-size: 0.6rem; background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; padding: 0.08rem 0.3rem; border-radius: 0.2rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.18rem; vertical-align: middle;"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -0.5px;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> Solo</span><span title="Porteur d'espoir" style="margin-left: 0.25rem; font-size: 0.6rem; background: #fef3c7; color: #b45309; border: 1px solid rgba(245, 158, 11, 0.35); padding: 0.08rem 0.3rem; border-radius: 0.2rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.18rem; vertical-align: middle;"><svg width="9" height="9" viewBox="0 0 24 24" fill="#f59e0b" stroke="#d97706" stroke-width="1.5" style="vertical-align: -0.5px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> Espoir</span>
             </td>
             <td style="color: var(--slate-700); font-weight: 500;">Guylaine</td>
             <td style="color: var(--slate-600);"><span style="max-width: 130px; display: inline-block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Marcheur solo</span></td>
@@ -1536,10 +1566,23 @@
             <td style="text-align: center; font-weight: 700; color: var(--slate-400);">13</td>
             <td style="font-weight: 700; color: var(--slate-900);">
               Hallé
-              
+              <span title="Marcheur solo (individuel)" style="margin-left: 0.25rem; font-size: 0.6rem; background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; padding: 0.08rem 0.3rem; border-radius: 0.2rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.18rem; vertical-align: middle;"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -0.5px;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> Solo</span>
             </td>
             <td style="color: var(--slate-700); font-weight: 500;">Francois</td>
             <td style="color: var(--slate-600);"><span style="max-width: 130px; display: inline-block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Marcheur solo</span></td>
+            <td class="tabular-nums" style="text-align: right; font-weight: 800; color: var(--slate-400);">
+              0 $
+            </td>
+          </tr>
+        
+          <tr data-team="Les lueurs d'espoir" onclick="handleContributorClickByElement(this)" style="cursor: pointer;" title="Cliquer pour afficher l'équipe">
+            <td style="text-align: center; font-weight: 700; color: var(--slate-400);">14</td>
+            <td style="font-weight: 700; color: var(--slate-900);">
+              Phaneuf
+              <span title="Capitaine d'équipe" style="margin-left: 0.25rem; font-size: 0.6rem; background: var(--blue-100); color: var(--blue-800); padding: 0.1rem 0.3rem; border-radius: 0.2rem; font-weight: 700; vertical-align: middle;">Cap.</span>
+            </td>
+            <td style="color: var(--slate-700); font-weight: 500;">Maryse</td>
+            <td style="color: var(--slate-600);"><span style="max-width: 130px; display: inline-block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Les lueurs d'espoir</span></td>
             <td class="tabular-nums" style="text-align: right; font-weight: 800; color: var(--slate-400);">
               0 $
             </td>
@@ -1548,7 +1591,7 @@
             </table>
           </div>
           <div style="padding-top: 0.5rem; margin-top: 0.25rem; border-top: 1px solid var(--slate-100); display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--slate-500);">
-            <span id="all-contrib-footer-count">13 contributeurs</span>
+            <span id="all-contrib-footer-count">14 contributeurs</span>
             <span id="all-contrib-footer-sum" class="tabular-nums" style="font-weight: 700; color: var(--slate-900);">Total : 770 $</span>
           </div>
         </div>
@@ -1561,7 +1604,7 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue-700)" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
                 Performance de toutes les équipes
               </h3>
-              <span id="all-teams-count" style="font-size: 0.7rem; color: var(--slate-500);">5 équipes inscrites</span>
+              <span id="all-teams-count" style="font-size: 0.7rem; color: var(--slate-500);">6 équipes inscrites</span>
             </div>
             <button class="btn btn-secondary" onclick="exportTeamsCSV()">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 15V3M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5"></path></svg>
@@ -1693,11 +1736,32 @@
                 0 $
               </td>
             </tr>
+          
+            <tr data-team="Les lueurs d'espoir" onclick="openTeamModalByElement(this)" style="cursor: pointer;" title="Cliquer pour afficher la composition">
+              <td style="text-align: center; font-weight: 700; color: var(--slate-400);">6</td>
+              <td style="font-weight: 700; color: var(--slate-900);">
+                <div style="max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Les lueurs d'espoir</div>
+                <div style="font-size: 0.65rem; color: var(--slate-400); font-weight: 500;">Capitaine : Maryse Phaneuf</div>
+              </td>
+              <td class="tabular-nums" style="text-align: center; font-weight: 700; color: var(--slate-700);">
+                <span style="display: inline-flex; align-items: center; gap: 0.2rem; background: var(--slate-100); padding: 0.15rem 0.45rem; border-radius: 0.25rem; font-size: 0.7rem;">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+                  1
+                </span>
+              </td>
+              <td class="tabular-nums" style="text-align: right; color: var(--slate-600); font-weight: 600;">2 500 $</td>
+              <td class="tabular-nums" style="text-align: right; color: var(--blue-700); font-weight: 700;">
+                0,0 %
+              </td>
+              <td class="tabular-nums" style="text-align: right; font-weight: 900; color: var(--blue-700);">
+                0 $
+              </td>
+            </tr>
           </tbody>
             </table>
           </div>
           <div style="padding-top: 0.5rem; margin-top: 0.25rem; border-top: 1px solid var(--slate-100); display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--slate-500);">
-            <span id="all-teams-footer-count">5 équipes</span>
+            <span id="all-teams-footer-count">6 équipes</span>
             <span id="all-teams-footer-sum" class="tabular-nums" style="font-weight: 700; color: var(--slate-900);">Total : 770 $</span>
           </div>
         </div>
@@ -1943,14 +2007,14 @@
           </div>
           <div>
             <h3 style="font-size: 0.95rem; font-weight: 800; line-height: 1.2; margin: 0;">Accès Sécurisé</h3>
-            <div style="font-size: 0.7rem; color: var(--slate-300); margin-top: 0.15rem;">Coordonnées des capitaines d'équipe</div>
+            <div id="captains-auth-subtitle" style="font-size: 0.7rem; color: var(--slate-300); margin-top: 0.15rem;">Coordonnées des capitaines d'équipe</div>
           </div>
         </div>
         <button onclick="closeCaptainsAuthModal()" style="background: rgba(255,255,255,0.1); border: none; color: #fff; width: 1.75rem; height: 1.75rem; border-radius: 9999px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; line-height: 1;">×</button>
       </div>
 
       <div style="padding: 1.25rem;">
-        <p style="font-size: 0.78rem; color: var(--slate-600); line-height: 1.45; margin-bottom: 1rem;">
+        <p id="captains-auth-desc" style="font-size: 0.78rem; color: var(--slate-600); line-height: 1.45; margin-bottom: 1rem;">
           Cette section confidentielle contient les courriels et numéros de téléphone de tous les capitaines d'équipe. Veuillez entrer le mot de passe d'accès.
         </p>
 
@@ -1991,7 +2055,7 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
           </div>
           <div>
-            <h2 style="font-size: 1.15rem; font-weight: 800; line-height: 1.2; margin: 0;">Coordonnées des Capitaines</h2>
+            <h2 id="directory-modal-title" style="font-size: 1.15rem; font-weight: 800; line-height: 1.2; margin: 0;">Coordonnées des Capitaines</h2>
             <div style="font-size: 0.72rem; color: var(--blue-100); margin-top: 0.15rem;">Répertoire de communication confidentiel · Relais pour la vie 2027</div>
           </div>
         </div>
@@ -2029,7 +2093,7 @@
             <thead>
               <tr>
                 <th style="width: 2.5rem; text-align: center;">#</th>
-                <th>Capitaine</th>
+                <th id="directory-col-person">Capitaine</th>
                 <th>Équipe</th>
                 <th>Numéro de téléphone</th>
                 <th>Adresse courriel</th>
@@ -2456,7 +2520,7 @@
     /* ==========================================================================
        2. APPLICATION STATE & STORAGE CONFIG
        ========================================================================== */
-    const APP_BUILD_ID = 'build_20261211_072836';
+    const APP_BUILD_ID = 'build_20261211_113149';
     const STORAGE_KEY = 'relais_pour_la_vie_dashboard_data_v9';
     let appState = null;
     let activeTab = 'dashboard';
@@ -3244,10 +3308,11 @@
     }
 
     /* ==========================================================================
-       CAPTAINS DIRECTORY & SECURE ACCESS
+       CAPTAINS & SOLO WALKERS DIRECTORY & SECURE ACCESS
        ========================================================================== */
     const CAPTAINS_AUTH_PASSWORD = "$Relais165K";
     const CAPTAINS_AUTH_SESSION_KEY = "relais2027_captains_unlocked";
+    let activeDirectoryMode = 'captains'; // 'captains' | 'solo'
 
     function isCaptainsUnlocked() {
       try {
@@ -3257,10 +3322,20 @@
       }
     }
 
-    function openCaptainsAuthModal() {
+    function openDirectoryAuthModal(mode) {
+      activeDirectoryMode = mode === 'solo' ? 'solo' : 'captains';
       if (isCaptainsUnlocked()) {
         openCaptainsModal();
         return;
+      }
+      let subEl = document.getElementById('captains-auth-subtitle');
+      let descEl = document.getElementById('captains-auth-desc');
+      if (activeDirectoryMode === 'solo') {
+        if (subEl) subEl.textContent = "Coordonnées des marcheurs solo";
+        if (descEl) descEl.textContent = "Cette section confidentielle contient les courriels et numéros de téléphone de tous les marcheurs solo (individuels). Veuillez entrer le mot de passe d'accès.";
+      } else {
+        if (subEl) subEl.textContent = "Coordonnées des capitaines d'équipe";
+        if (descEl) descEl.textContent = "Cette section confidentielle contient les courriels et numéros de téléphone de tous les capitaines d'équipe. Veuillez entrer le mot de passe d'accès.";
       }
       let errBox = document.getElementById('captains-auth-error');
       if (errBox) errBox.style.display = 'none';
@@ -3273,6 +3348,14 @@
       if (eye) eye.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
       document.getElementById('modal-captains-auth').classList.add('open');
       setTimeout(() => { if (input) input.focus(); }, 100);
+    }
+
+    function openCaptainsAuthModal() {
+      openDirectoryAuthModal('captains');
+    }
+
+    function openSoloAuthModal() {
+      openDirectoryAuthModal('solo');
     }
 
     function closeCaptainsAuthModal() {
@@ -3317,8 +3400,19 @@
     }
 
     function openCaptainsModal() {
-      document.getElementById('modal-captains-directory').classList.add('open');
+      let titleEl = document.getElementById('directory-modal-title');
+      let colPersonEl = document.getElementById('directory-col-person');
       let searchInput = document.getElementById('captains-search-input');
+      if (activeDirectoryMode === 'solo') {
+        if (titleEl) titleEl.textContent = "Coordonnées des Marcheurs Solo";
+        if (colPersonEl) colPersonEl.textContent = "Marcheur solo";
+        if (searchInput) searchInput.placeholder = "Rechercher par nom, courriel, tél...";
+      } else {
+        if (titleEl) titleEl.textContent = "Coordonnées des Capitaines";
+        if (colPersonEl) colPersonEl.textContent = "Capitaine";
+        if (searchInput) searchInput.placeholder = "Rechercher par capitaine, équipe, courriel, tél...";
+      }
+      document.getElementById('modal-captains-directory').classList.add('open');
       if (searchInput) searchInput.value = '';
       renderCaptainsDirectoryTable();
     }
@@ -3396,12 +3490,45 @@
       return list;
     }
 
+    function getSoloList() {
+      let map = new Map();
+      (appState.topContributors || []).forEach(c => {
+        let isSolo = !c.team || c.team.toLowerCase().includes('solo');
+        if (isSolo) {
+          let key = `${normalizeText(c.firstName)}_${normalizeText(c.lastName)}`;
+          if (!map.has(key)) {
+            map.set(key, {
+              firstName: c.firstName,
+              lastName: c.lastName,
+              team: c.team || 'Marcheur solo',
+              phone: c.phone || '',
+              email: c.email || '',
+              isCaptain: false,
+              isHope: c.isHope || false
+            });
+          } else {
+            let existing = map.get(key);
+            if (!existing.phone && c.phone) existing.phone = c.phone;
+            if (!existing.email && c.email) existing.email = c.email;
+            if (!existing.isHope && c.isHope) existing.isHope = true;
+          }
+        }
+      });
+      let list = Array.from(map.values());
+      list.sort((a, b) => (a.lastName || '').localeCompare(b.lastName || '', 'fr'));
+      return list;
+    }
+
+    function getActiveDirectoryList() {
+      return activeDirectoryMode === 'solo' ? getSoloList() : getCaptainsList();
+    }
+
     function renderCaptainsDirectoryTable() {
       let tbody = document.getElementById('modal-captains-tbody');
       let countSummary = document.getElementById('captains-count-summary');
       if (!tbody) return;
 
-      let list = getCaptainsList();
+      let list = getActiveDirectoryList();
       let searchInput = document.getElementById('captains-search-input');
       let q = searchInput ? searchInput.value.trim().toLowerCase() : '';
 
@@ -3413,11 +3540,16 @@
       }
 
       if (countSummary) {
-        countSummary.textContent = `${list.length} capitaine${list.length > 1 ? 's' : ''} répertorié${list.length > 1 ? 's' : ''}`;
+        if (activeDirectoryMode === 'solo') {
+          countSummary.textContent = `${list.length} marcheur${list.length > 1 ? 's' : ''} solo répertorié${list.length > 1 ? 's' : ''}`;
+        } else {
+          countSummary.textContent = `${list.length} capitaine${list.length > 1 ? 's' : ''} répertorié${list.length > 1 ? 's' : ''}`;
+        }
       }
 
       if (list.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--slate-400); padding: 2rem;">Aucun capitaine trouvé.</td></tr>`;
+        let emptyMsg = activeDirectoryMode === 'solo' ? 'Aucun marcheur solo trouvé.' : 'Aucun capitaine trouvé.';
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--slate-400); padding: 2rem;">${emptyMsg}</td></tr>`;
         return;
       }
 
@@ -3446,7 +3578,7 @@
     }
 
     function copyAllCaptainsEmails() {
-      let list = getCaptainsList();
+      let list = getActiveDirectoryList();
       let emails = list.map(c => c.email).filter(e => e && e.includes('@'));
       if (emails.length === 0) {
         alert("Aucune adresse courriel disponible à copier.");
@@ -3493,16 +3625,18 @@
     }
 
     function exportCaptainsCSV() {
-      let list = getCaptainsList();
+      let list = getActiveDirectoryList();
+      let isSoloMode = activeDirectoryMode === 'solo';
       let data = list.map((c, idx) => ({
         "Rang": idx + 1,
-        "Capitaine": `${c.firstName} ${c.lastName}`.trim(),
+        [isSoloMode ? "Marcheur solo" : "Capitaine"]: `${c.firstName} ${c.lastName}`.trim(),
         "Équipe": c.team,
         "Téléphone": formatPhoneNumber(c.phone),
         "Courriel": c.email,
         "Porteur d'espoir": c.isHope ? "Oui" : "Non"
       }));
-      downloadCSV('relais_pour_la_vie_2027_capitaines.csv', data);
+      let fileName = isSoloMode ? 'relais_pour_la_vie_2027_marcheurs_solo.csv' : 'relais_pour_la_vie_2027_capitaines.csv';
+      downloadCSV(fileName, data);
     }
 
     /* ==========================================================================
@@ -3513,6 +3647,9 @@
       let badges = '';
       if (c.isCaptain) {
         badges += `<span title="Capitaine d'équipe" style="margin-left: 0.25rem; font-size: 0.6rem; background: var(--blue-100); color: var(--blue-800); padding: 0.1rem 0.3rem; border-radius: 0.2rem; font-weight: 700; vertical-align: middle;">Cap.</span>`;
+      }
+      if (!c.team || c.team.toLowerCase().includes('solo')) {
+        badges += `<span title="Marcheur solo (individuel)" style="margin-left: 0.25rem; font-size: 0.6rem; background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; padding: 0.08rem 0.3rem; border-radius: 0.2rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.18rem; vertical-align: middle;"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -0.5px;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Solo</span>`;
       }
       if (c.isHope) {
         badges += `<span title="Porteur d'espoir" style="margin-left: 0.25rem; font-size: 0.6rem; background: #fef3c7; color: #b45309; border: 1px solid rgba(245, 158, 11, 0.35); padding: 0.08rem 0.3rem; border-radius: 0.2rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.18rem; vertical-align: middle;"><svg width="9" height="9" viewBox="0 0 24 24" fill="#f59e0b" stroke="#d97706" stroke-width="1.5" style="vertical-align: -0.5px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Espoir</span>`;

@@ -694,13 +694,13 @@
             <button id="tab-btn-offline" class="tab-btn" onclick="switchTab('offline')">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><circle cx="12" cy="14" r="3"></circle><path d="M12 12.5V14l1 1"></path></svg>
               Suivi transaction hors ligne
-              <span id="tab-offline-badge" style="display: none; margin-left: 0.2rem; font-size: 0.62rem; font-weight: 800; padding: 0.08rem 0.38rem; border-radius: 9999px; background: #fef3c7; color: #b45309; line-height: 1.2;">0</span>
+              <span id="tab-offline-badge" style="display: inline-block; margin-left: 0.2rem; font-size: 0.62rem; font-weight: 800; padding: 0.08rem 0.38rem; border-radius: 9999px; background: rgb(254, 243, 199); color: rgb(180, 83, 9); line-height: 1.2;" title="1 transaction en attente">1</span>
             </button>
           </div>
           <div style="display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; color: var(--slate-600); background: var(--slate-50); border: 1px solid var(--slate-200); padding: 0.25rem 0.65rem; border-radius: 0.375rem;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--slate-400)" stroke-width="2"><path d="M8 2v4M16 2v4M3 10h18"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect></svg>
             <span>Mise à jour :</span>
-            <strong id="header-last-updated" style="color: var(--slate-900); font-weight: 700;">28 décembre 2026</strong>
+            <strong id="header-last-updated" style="color: var(--slate-900); font-weight: 700;">29 décembre 2026</strong>
           </div>
         </div>
         <!-- Menu Style Engrenage (Actions & Réglages) -->
@@ -927,7 +927,7 @@
             <span id="kpi-goal-badge" style="font-size: 0.65rem; font-weight: 700; color: var(--blue-700); background: var(--blue-50); padding: 0.15rem 0.45rem; border-radius: 0.25rem;">Objectif 165&nbsp;000 $</span>
           </div>
           <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0.6rem 0;">
-            <span id="kpi-goal-pct" class="tabular-nums" style="font-size: 2.25rem; font-weight: 900; color: var(--blue-700); line-height: 1;">0,5 %</span>
+            <span id="kpi-goal-pct" class="tabular-nums" style="font-size: 2.25rem; font-weight: 900; color: var(--blue-700); line-height: 1;">3,6 %</span>
             <span style="font-size: 0.7rem; color: var(--slate-500); margin-top: 0.25rem;">de l'objectif atteint</span>
           </div>
         </div>
@@ -942,9 +942,9 @@
             <span style="font-size: 0.65rem; font-weight: 700; color: var(--emerald-600); background: var(--emerald-50); padding: 0.15rem 0.45rem; border-radius: 0.25rem;">Amassé</span>
           </div>
           <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0.6rem 0;">
-            <span id="kpi-total-formatted" class="tabular-nums" style="font-size: 2rem; font-weight: 900; color: var(--slate-900); line-height: 1;">830 $</span>
-            <span id="kpi-total-exact" class="tabular-nums" style="font-size: 0.7rem; color: var(--slate-500); margin-top: 0.25rem;">830 $ CAD</span>
-            <div id="kpi-offline-note" style="display: none; font-size: 0.65rem; font-weight: 600; color: #b45309; margin-top: 0.15rem; text-align: center;"></div>
+            <span id="kpi-total-formatted" class="tabular-nums" style="font-size: 2rem; font-weight: 900; color: var(--slate-900); line-height: 1;">$5,96K</span>
+            <span id="kpi-total-exact" class="tabular-nums" style="font-size: 0.7rem; color: var(--slate-500); margin-top: 0.25rem;">5&nbsp;960 $ CAD</span>
+            <div id="kpi-offline-note" style="display: block; font-size: 0.65rem; font-weight: 600; color: rgb(180, 83, 9); margin-top: 0.15rem; text-align: center;">dont 5 130 $ hors ligne en attente</div>
           </div>
         </div>
       </section>
@@ -981,8 +981,20 @@
                 </tr>
               </thead>
               <tbody id="top-contributors-tbody">
-          <tr data-team="Les étoiles" onclick="handleContributorClickByElement(this)" style="cursor: pointer;" title="Cliquer pour afficher l'équipe">
+          <tr data-team="Les amis du Relais" onclick="handleContributorClickByElement(this)" style="cursor: pointer;" title="Cliquer pour afficher l'équipe">
             <td style="text-align: center; font-weight: 700; color: var(--slate-400);"><span class="rank-badge rank-1">1</span></td>
+            <td style="font-weight: 700; color: var(--slate-900);">
+              Bernier
+              <span title="Capitaine d'équipe" style="margin-left: 0.25rem; font-size: 0.6rem; background: var(--blue-100); color: var(--blue-800); padding: 0.1rem 0.3rem; border-radius: 0.2rem; font-weight: 700; vertical-align: middle;">Cap.</span><span title="Porteur d'espoir" style="margin-left: 0.25rem; font-size: 0.6rem; background: #fef3c7; color: #b45309; border: 1px solid rgba(245, 158, 11, 0.35); padding: 0.08rem 0.3rem; border-radius: 0.2rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.18rem; vertical-align: middle;"><svg width="9" height="9" viewBox="0 0 24 24" fill="#f59e0b" stroke="#d97706" stroke-width="1.5" style="vertical-align: -0.5px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> Espoir</span>
+            </td>
+            <td style="color: var(--slate-700); font-weight: 500;">Carolle</td>
+            <td class="tabular-nums" style="text-align: right; font-weight: 800; color: var(--blue-700);">
+              5 130 $
+            </td>
+          </tr>
+        
+          <tr data-team="Les étoiles" onclick="handleContributorClickByElement(this)" style="cursor: pointer;" title="Cliquer pour afficher l'équipe">
+            <td style="text-align: center; font-weight: 700; color: var(--slate-400);"><span class="rank-badge rank-2">2</span></td>
             <td style="font-weight: 700; color: var(--slate-900);">
               Graveline
               <span title="Capitaine d'équipe" style="margin-left: 0.25rem; font-size: 0.6rem; background: var(--blue-100); color: var(--blue-800); padding: 0.1rem 0.3rem; border-radius: 0.2rem; font-weight: 700; vertical-align: middle;">Cap.</span>
@@ -994,7 +1006,7 @@
           </tr>
         
           <tr data-team="Les étoiles" onclick="handleContributorClickByElement(this)" style="cursor: pointer;" title="Cliquer pour afficher l'équipe">
-            <td style="text-align: center; font-weight: 700; color: var(--slate-400);"><span class="rank-badge rank-2">2</span></td>
+            <td style="text-align: center; font-weight: 700; color: var(--slate-400);"><span class="rank-badge rank-3">3</span></td>
             <td style="font-weight: 700; color: var(--slate-900);">
               Cloutier
               <span title="Porteur d'espoir" style="margin-left: 0.25rem; font-size: 0.6rem; background: #fef3c7; color: #b45309; border: 1px solid rgba(245, 158, 11, 0.35); padding: 0.08rem 0.3rem; border-radius: 0.2rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.18rem; vertical-align: middle;"><svg width="9" height="9" viewBox="0 0 24 24" fill="#f59e0b" stroke="#d97706" stroke-width="1.5" style="vertical-align: -0.5px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> Espoir</span>
@@ -1006,7 +1018,7 @@
           </tr>
         
           <tr data-team="Les étoiles" onclick="handleContributorClickByElement(this)" style="cursor: pointer;" title="Cliquer pour afficher l'équipe">
-            <td style="text-align: center; font-weight: 700; color: var(--slate-400);"><span class="rank-badge rank-3">3</span></td>
+            <td style="text-align: center; font-weight: 700; color: var(--slate-400);">4</td>
             <td style="font-weight: 700; color: var(--slate-900);">
               Cloutier
               
@@ -1018,7 +1030,7 @@
           </tr>
         
           <tr data-team="Les amis du Relais" onclick="handleContributorClickByElement(this)" style="cursor: pointer;" title="Cliquer pour afficher l'équipe">
-            <td style="text-align: center; font-weight: 700; color: var(--slate-400);">4</td>
+            <td style="text-align: center; font-weight: 700; color: var(--slate-400);">5</td>
             <td style="font-weight: 700; color: var(--slate-900);">
               Poulette
               
@@ -1030,7 +1042,7 @@
           </tr>
         
           <tr data-team="cousins et cousines réunis pour l espoir" onclick="handleContributorClickByElement(this)" style="cursor: pointer;" title="Cliquer pour afficher l'équipe">
-            <td style="text-align: center; font-weight: 700; color: var(--slate-400);">5</td>
+            <td style="text-align: center; font-weight: 700; color: var(--slate-400);">6</td>
             <td style="font-weight: 700; color: var(--slate-900);">
               Roger
               <span title="Capitaine d'équipe" style="margin-left: 0.25rem; font-size: 0.6rem; background: var(--blue-100); color: var(--blue-800); padding: 0.1rem 0.3rem; border-radius: 0.2rem; font-weight: 700; vertical-align: middle;">Cap.</span><span title="Porteur d'espoir" style="margin-left: 0.25rem; font-size: 0.6rem; background: #fef3c7; color: #b45309; border: 1px solid rgba(245, 158, 11, 0.35); padding: 0.08rem 0.3rem; border-radius: 0.2rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.18rem; vertical-align: middle;"><svg width="9" height="9" viewBox="0 0 24 24" fill="#f59e0b" stroke="#d97706" stroke-width="1.5" style="vertical-align: -0.5px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> Espoir</span>
@@ -1042,7 +1054,7 @@
           </tr>
         
           <tr data-team="Femmes d'action femmes de coeur" onclick="handleContributorClickByElement(this)" style="cursor: pointer;" title="Cliquer pour afficher l'équipe">
-            <td style="text-align: center; font-weight: 700; color: var(--slate-400);">6</td>
+            <td style="text-align: center; font-weight: 700; color: var(--slate-400);">7</td>
             <td style="font-weight: 700; color: var(--slate-900);">
               Alexis
               
@@ -1054,7 +1066,7 @@
           </tr>
         
           <tr data-team="Femmes d'action femmes de coeur" onclick="handleContributorClickByElement(this)" style="cursor: pointer;" title="Cliquer pour afficher l'équipe">
-            <td style="text-align: center; font-weight: 700; color: var(--slate-400);">7</td>
+            <td style="text-align: center; font-weight: 700; color: var(--slate-400);">8</td>
             <td style="font-weight: 700; color: var(--slate-900);">
               Guilbert
               <span title="Capitaine d'équipe" style="margin-left: 0.25rem; font-size: 0.6rem; background: var(--blue-100); color: var(--blue-800); padding: 0.1rem 0.3rem; border-radius: 0.2rem; font-weight: 700; vertical-align: middle;">Cap.</span>
@@ -1066,7 +1078,7 @@
           </tr>
         
           <tr data-team="Les Anges de l'Amitié" onclick="handleContributorClickByElement(this)" style="cursor: pointer;" title="Cliquer pour afficher l'équipe">
-            <td style="text-align: center; font-weight: 700; color: var(--slate-400);">8</td>
+            <td style="text-align: center; font-weight: 700; color: var(--slate-400);">9</td>
             <td style="font-weight: 700; color: var(--slate-900);">
               Samson
               <span title="Capitaine d'équipe" style="margin-left: 0.25rem; font-size: 0.6rem; background: var(--blue-100); color: var(--blue-800); padding: 0.1rem 0.3rem; border-radius: 0.2rem; font-weight: 700; vertical-align: middle;">Cap.</span><span title="Porteur d'espoir" style="margin-left: 0.25rem; font-size: 0.6rem; background: #fef3c7; color: #b45309; border: 1px solid rgba(245, 158, 11, 0.35); padding: 0.08rem 0.3rem; border-radius: 0.2rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.18rem; vertical-align: middle;"><svg width="9" height="9" viewBox="0 0 24 24" fill="#f59e0b" stroke="#d97706" stroke-width="1.5" style="vertical-align: -0.5px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> Espoir</span>
@@ -1078,7 +1090,7 @@
           </tr>
         
           <tr data-team="Les étoiles" onclick="handleContributorClickByElement(this)" style="cursor: pointer;" title="Cliquer pour afficher l'équipe">
-            <td style="text-align: center; font-weight: 700; color: var(--slate-400);">9</td>
+            <td style="text-align: center; font-weight: 700; color: var(--slate-400);">10</td>
             <td style="font-weight: 700; color: var(--slate-900);">
               Cloutier
               <span title="Capitaine d'équipe" style="margin-left: 0.25rem; font-size: 0.6rem; background: var(--blue-100); color: var(--blue-800); padding: 0.1rem 0.3rem; border-radius: 0.2rem; font-weight: 700; vertical-align: middle;">Cap.</span>
@@ -1088,24 +1100,12 @@
               0 $
             </td>
           </tr>
-        
-          <tr data-team="Les amis du Relais" onclick="handleContributorClickByElement(this)" style="cursor: pointer;" title="Cliquer pour afficher l'équipe">
-            <td style="text-align: center; font-weight: 700; color: var(--slate-400);">10</td>
-            <td style="font-weight: 700; color: var(--slate-900);">
-              Voyer
-              
-            </td>
-            <td style="color: var(--slate-700); font-weight: 500;">Yvon</td>
-            <td class="tabular-nums" style="text-align: right; font-weight: 800; color: var(--slate-400);">
-              0 $
-            </td>
-          </tr>
         </tbody>
             </table>
           </div>
           <div style="padding-top: 0.5rem; margin-top: 0.25rem; border-top: 1px solid var(--slate-100); display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--slate-500);">
             <span>Affichage des 10 premiers donateurs</span>
-            <span id="top-contrib-sum" style="font-weight: 700; color: var(--slate-800);">Total : 830 $</span>
+            <span id="top-contrib-sum" style="font-weight: 700; color: var(--slate-800);">Total : 5 960 $</span>
           </div>
         </div>
 
@@ -1139,8 +1139,24 @@
                 </tr>
               </thead>
               <tbody id="top-teams-tbody">
-          <tr data-team="Les étoiles" onclick="openTeamModalByElement(this)" style="cursor: pointer;" title="Cliquer pour afficher la composition">
+          <tr data-team="Les amis du Relais" onclick="openTeamModalByElement(this)" style="cursor: pointer;" title="Cliquer pour afficher la composition">
             <td style="text-align: center; font-weight: 700; color: var(--slate-400);"><span class="rank-badge rank-1">1</span></td>
+            <td style="font-weight: 700; color: var(--slate-900);">
+              <div style="max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Les amis du Relais</div>
+            </td>
+            <td class="tabular-nums" style="text-align: center; font-weight: 700; color: var(--slate-700);">
+              <span style="display: inline-flex; align-items: center; gap: 0.2rem; background: var(--slate-100); padding: 0.15rem 0.4rem; border-radius: 0.25rem; font-size: 0.7rem;">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+                3
+              </span>
+            </td>
+            <td class="tabular-nums" style="text-align: right; font-weight: 900; color: var(--blue-700);">
+              5 230 $
+            </td>
+          </tr>
+        
+          <tr data-team="Les étoiles" onclick="openTeamModalByElement(this)" style="cursor: pointer;" title="Cliquer pour afficher la composition">
+            <td style="text-align: center; font-weight: 700; color: var(--slate-400);"><span class="rank-badge rank-2">2</span></td>
             <td style="font-weight: 700; color: var(--slate-900);">
               <div style="max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Les étoiles</div>
             </td>
@@ -1152,22 +1168,6 @@
             </td>
             <td class="tabular-nums" style="text-align: right; font-weight: 900; color: var(--blue-700);">
               670 $
-            </td>
-          </tr>
-        
-          <tr data-team="Les amis du Relais" onclick="openTeamModalByElement(this)" style="cursor: pointer;" title="Cliquer pour afficher la composition">
-            <td style="text-align: center; font-weight: 700; color: var(--slate-400);"><span class="rank-badge rank-2">2</span></td>
-            <td style="font-weight: 700; color: var(--slate-900);">
-              <div style="max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Les amis du Relais</div>
-            </td>
-            <td class="tabular-nums" style="text-align: center; font-weight: 700; color: var(--slate-700);">
-              <span style="display: inline-flex; align-items: center; gap: 0.2rem; background: var(--slate-100); padding: 0.15rem 0.4rem; border-radius: 0.25rem; font-size: 0.7rem;">
-                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
-                3
-              </span>
-            </td>
-            <td class="tabular-nums" style="text-align: right; font-weight: 900; color: var(--blue-700);">
-              100 $
             </td>
           </tr>
         
@@ -1255,7 +1255,7 @@
           </div>
           <div style="padding-top: 0.5rem; margin-top: 0.25rem; border-top: 1px solid var(--slate-100); display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--slate-500);">
             <span>Cliquer sur une équipe pour voir ses détails</span>
-            <span id="top-teams-sum" style="font-weight: 700; color: var(--slate-800);">Total : 830 $</span>
+            <span id="top-teams-sum" style="font-weight: 700; color: var(--slate-800);">Total : 5 960 $</span>
           </div>
         </div>
 
@@ -1271,7 +1271,7 @@
                 <span style="font-size: 0.7rem; color: var(--slate-500);">Campagne Relais 2027</span>
               </div>
             </div>
-            <span id="goal-gauge-pct-badge" style="font-size: 0.75rem; font-weight: 700; color: var(--blue-700); background: var(--blue-50); border: 1px solid rgba(0, 132, 255, 0.2); padding: 0.2rem 0.55rem; border-radius: 0.35rem;">0,5 %</span>
+            <span id="goal-gauge-pct-badge" style="font-size: 0.75rem; font-weight: 700; color: var(--blue-700); background: var(--blue-50); border: 1px solid rgba(0, 132, 255, 0.2); padding: 0.2rem 0.55rem; border-radius: 0.35rem;">3,6 %</span>
           </div>
 
           <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; margin-top: -0.5rem;">
@@ -1285,13 +1285,13 @@
             </linearGradient>
           </defs>
           <path d="M 11 140 A 129 129 0 0 1 269 140" fill="none" stroke="#F1F5F9" stroke-width="22" stroke-linecap="round"></path>
-          <path d="M 11 140 A 129 129 0 0 1 269 140" fill="none" stroke="url(#campaignGoalGradient)" stroke-width="22" stroke-linecap="round" stroke-dasharray="405.2654523130833" stroke-dashoffset="403.22684428023564" style="transition: stroke-dashoffset 1s ease-out;"></path>
+          <path d="M 11 140 A 129 129 0 0 1 269 140" fill="none" stroke="url(#campaignGoalGradient)" stroke-width="22" stroke-linecap="round" stroke-dasharray="405.2654523130833" stroke-dashoffset="390.62677294468347" style="transition: stroke-dashoffset 1s ease-out;"></path>
           <circle cx="47.36901166456228" cy="47.369011664562265" r="3.5" fill="#94A3B8"></circle><circle cx="140" cy="9" r="3.5" fill="#94A3B8"></circle><circle cx="232.63098833543773" cy="47.36901166456228" r="3.5" fill="#94A3B8"></circle>
         </svg>
       </div>
             <div style="position: absolute; bottom: 1.6rem; display: flex; flex-direction: column; align-items: center; text-align: center;">
               <span style="font-size: 0.65rem; font-weight: 800; letter-spacing: 0.05em; color: var(--slate-400); text-transform: uppercase;">Total amassé</span>
-              <span id="goal-gauge-amount-big" class="tabular-nums" style="font-size: 2.2rem; font-weight: 900; color: var(--slate-900); line-height: 1;">830 $</span>
+              <span id="goal-gauge-amount-big" class="tabular-nums" style="font-size: 2.2rem; font-weight: 900; color: var(--slate-900); line-height: 1;">$5,96K</span>
               <div style="font-size: 0.75rem; color: var(--slate-600); margin-top: 0.2rem;">
                 Objectif : <strong id="goal-gauge-target-label" style="color: var(--slate-900); font-weight: 700;">165 000 $</strong>
               </div>
@@ -1307,7 +1307,7 @@
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--blue-700)" stroke-width="2.5"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.3 2 2 0 3-.8 3-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.5"></path></svg>
               Restant à amasser :
             </span>
-            <span id="goal-gauge-remaining" class="tabular-nums" style="font-weight: 800; color: var(--slate-800);">164 170 $</span>
+            <span id="goal-gauge-remaining" class="tabular-nums" style="font-weight: 800; color: var(--slate-800);">159 040 $</span>
           </div>
         </div>
       </section>
@@ -1360,9 +1360,9 @@
         
           <div style="flex: 1; max-width: 80px; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; cursor: pointer; transition: transform 0.2s;" onmouseenter="this.style.transform='scale(1.04)'" onmouseleave="this.style.transform='scale(1)'">
             <span class="tabular-nums" style="font-size: 0.7rem; font-weight: 800; color: var(--slate-800); margin-bottom: 0.35rem;">
-              730 $
+              $5,86K
             </span>
-            <div style="width: 100%; height: 6.083333333333334%; background: #0084FF; border-top-left-radius: 4px; border-top-right-radius: 4px; position: relative; box-shadow: 0 2px 4px rgba(0,0,0,0.06);">
+            <div style="width: 100%; height: 48.833333333333336%; background: #0084FF; border-top-left-radius: 4px; border-top-right-radius: 4px; position: relative; box-shadow: 0 2px 4px rgba(0,0,0,0.06);">
               <div style="width: 100%; height: 3px; background: var(--yellow-400); border-top-left-radius: 4px; border-top-right-radius: 4px;"></div>
             </div>
             <div style="display: flex; flex-direction: column; align-items: center; margin-top: 0.45rem;">
@@ -1384,7 +1384,7 @@
               <span>Plafond mensuel</span>
             </div>
           </div>
-          <span style="font-size: 0.7rem;">Moyenne mensuelle : <strong id="chart-avg-monthly" style="color: var(--slate-800);">415 $</strong></span>
+          <span style="font-size: 0.7rem;">Moyenne mensuelle : <strong id="chart-avg-monthly" style="color: var(--slate-800);">2 980 $</strong></span>
         </div>
       </section>
     </main>
@@ -1450,8 +1450,21 @@
                 </tr>
               </thead>
               <tbody id="all-contributors-tbody">
-          <tr data-team="Les étoiles" onclick="handleContributorClickByElement(this)" style="cursor: pointer;" title="Cliquer pour afficher l'équipe">
+          <tr data-team="Les amis du Relais" onclick="handleContributorClickByElement(this)" style="cursor: pointer;" title="Cliquer pour afficher l'équipe">
             <td style="text-align: center; font-weight: 700; color: var(--slate-400);">1</td>
+            <td style="font-weight: 700; color: var(--slate-900);">
+              Bernier
+              <span title="Capitaine d'équipe" style="margin-left: 0.25rem; font-size: 0.6rem; background: var(--blue-100); color: var(--blue-800); padding: 0.1rem 0.3rem; border-radius: 0.2rem; font-weight: 700; vertical-align: middle;">Cap.</span><span title="Porteur d'espoir" style="margin-left: 0.25rem; font-size: 0.6rem; background: #fef3c7; color: #b45309; border: 1px solid rgba(245, 158, 11, 0.35); padding: 0.08rem 0.3rem; border-radius: 0.2rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.18rem; vertical-align: middle;"><svg width="9" height="9" viewBox="0 0 24 24" fill="#f59e0b" stroke="#d97706" stroke-width="1.5" style="vertical-align: -0.5px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> Espoir</span>
+            </td>
+            <td style="color: var(--slate-700); font-weight: 500;">Carolle</td>
+            <td style="color: var(--slate-600);"><span style="max-width: 130px; display: inline-block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Les amis du Relais</span></td>
+            <td class="tabular-nums" style="text-align: right; font-weight: 800; color: var(--blue-700);">
+              5 130 $
+            </td>
+          </tr>
+        
+          <tr data-team="Les étoiles" onclick="handleContributorClickByElement(this)" style="cursor: pointer;" title="Cliquer pour afficher l'équipe">
+            <td style="text-align: center; font-weight: 700; color: var(--slate-400);">2</td>
             <td style="font-weight: 700; color: var(--slate-900);">
               Graveline
               <span title="Capitaine d'équipe" style="margin-left: 0.25rem; font-size: 0.6rem; background: var(--blue-100); color: var(--blue-800); padding: 0.1rem 0.3rem; border-radius: 0.2rem; font-weight: 700; vertical-align: middle;">Cap.</span>
@@ -1464,7 +1477,7 @@
           </tr>
         
           <tr data-team="Les étoiles" onclick="handleContributorClickByElement(this)" style="cursor: pointer;" title="Cliquer pour afficher l'équipe">
-            <td style="text-align: center; font-weight: 700; color: var(--slate-400);">2</td>
+            <td style="text-align: center; font-weight: 700; color: var(--slate-400);">3</td>
             <td style="font-weight: 700; color: var(--slate-900);">
               Cloutier
               <span title="Porteur d'espoir" style="margin-left: 0.25rem; font-size: 0.6rem; background: #fef3c7; color: #b45309; border: 1px solid rgba(245, 158, 11, 0.35); padding: 0.08rem 0.3rem; border-radius: 0.2rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.18rem; vertical-align: middle;"><svg width="9" height="9" viewBox="0 0 24 24" fill="#f59e0b" stroke="#d97706" stroke-width="1.5" style="vertical-align: -0.5px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> Espoir</span>
@@ -1477,7 +1490,7 @@
           </tr>
         
           <tr data-team="Les étoiles" onclick="handleContributorClickByElement(this)" style="cursor: pointer;" title="Cliquer pour afficher l'équipe">
-            <td style="text-align: center; font-weight: 700; color: var(--slate-400);">3</td>
+            <td style="text-align: center; font-weight: 700; color: var(--slate-400);">4</td>
             <td style="font-weight: 700; color: var(--slate-900);">
               Cloutier
               
@@ -1490,7 +1503,7 @@
           </tr>
         
           <tr data-team="Les amis du Relais" onclick="handleContributorClickByElement(this)" style="cursor: pointer;" title="Cliquer pour afficher l'équipe">
-            <td style="text-align: center; font-weight: 700; color: var(--slate-400);">4</td>
+            <td style="text-align: center; font-weight: 700; color: var(--slate-400);">5</td>
             <td style="font-weight: 700; color: var(--slate-900);">
               Poulette
               
@@ -1503,7 +1516,7 @@
           </tr>
         
           <tr data-team="cousins et cousines réunis pour l espoir" onclick="handleContributorClickByElement(this)" style="cursor: pointer;" title="Cliquer pour afficher l'équipe">
-            <td style="text-align: center; font-weight: 700; color: var(--slate-400);">5</td>
+            <td style="text-align: center; font-weight: 700; color: var(--slate-400);">6</td>
             <td style="font-weight: 700; color: var(--slate-900);">
               Roger
               <span title="Capitaine d'équipe" style="margin-left: 0.25rem; font-size: 0.6rem; background: var(--blue-100); color: var(--blue-800); padding: 0.1rem 0.3rem; border-radius: 0.2rem; font-weight: 700; vertical-align: middle;">Cap.</span><span title="Porteur d'espoir" style="margin-left: 0.25rem; font-size: 0.6rem; background: #fef3c7; color: #b45309; border: 1px solid rgba(245, 158, 11, 0.35); padding: 0.08rem 0.3rem; border-radius: 0.2rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.18rem; vertical-align: middle;"><svg width="9" height="9" viewBox="0 0 24 24" fill="#f59e0b" stroke="#d97706" stroke-width="1.5" style="vertical-align: -0.5px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> Espoir</span>
@@ -1516,7 +1529,7 @@
           </tr>
         
           <tr data-team="Femmes d'action femmes de coeur" onclick="handleContributorClickByElement(this)" style="cursor: pointer;" title="Cliquer pour afficher l'équipe">
-            <td style="text-align: center; font-weight: 700; color: var(--slate-400);">6</td>
+            <td style="text-align: center; font-weight: 700; color: var(--slate-400);">7</td>
             <td style="font-weight: 700; color: var(--slate-900);">
               Alexis
               
@@ -1529,7 +1542,7 @@
           </tr>
         
           <tr data-team="Femmes d'action femmes de coeur" onclick="handleContributorClickByElement(this)" style="cursor: pointer;" title="Cliquer pour afficher l'équipe">
-            <td style="text-align: center; font-weight: 700; color: var(--slate-400);">7</td>
+            <td style="text-align: center; font-weight: 700; color: var(--slate-400);">8</td>
             <td style="font-weight: 700; color: var(--slate-900);">
               Guilbert
               <span title="Capitaine d'équipe" style="margin-left: 0.25rem; font-size: 0.6rem; background: var(--blue-100); color: var(--blue-800); padding: 0.1rem 0.3rem; border-radius: 0.2rem; font-weight: 700; vertical-align: middle;">Cap.</span>
@@ -1542,7 +1555,7 @@
           </tr>
         
           <tr data-team="Les Anges de l'Amitié" onclick="handleContributorClickByElement(this)" style="cursor: pointer;" title="Cliquer pour afficher l'équipe">
-            <td style="text-align: center; font-weight: 700; color: var(--slate-400);">8</td>
+            <td style="text-align: center; font-weight: 700; color: var(--slate-400);">9</td>
             <td style="font-weight: 700; color: var(--slate-900);">
               Samson
               <span title="Capitaine d'équipe" style="margin-left: 0.25rem; font-size: 0.6rem; background: var(--blue-100); color: var(--blue-800); padding: 0.1rem 0.3rem; border-radius: 0.2rem; font-weight: 700; vertical-align: middle;">Cap.</span><span title="Porteur d'espoir" style="margin-left: 0.25rem; font-size: 0.6rem; background: #fef3c7; color: #b45309; border: 1px solid rgba(245, 158, 11, 0.35); padding: 0.08rem 0.3rem; border-radius: 0.2rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.18rem; vertical-align: middle;"><svg width="9" height="9" viewBox="0 0 24 24" fill="#f59e0b" stroke="#d97706" stroke-width="1.5" style="vertical-align: -0.5px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> Espoir</span>
@@ -1555,7 +1568,7 @@
           </tr>
         
           <tr data-team="Les étoiles" onclick="handleContributorClickByElement(this)" style="cursor: pointer;" title="Cliquer pour afficher l'équipe">
-            <td style="text-align: center; font-weight: 700; color: var(--slate-400);">9</td>
+            <td style="text-align: center; font-weight: 700; color: var(--slate-400);">10</td>
             <td style="font-weight: 700; color: var(--slate-900);">
               Cloutier
               <span title="Capitaine d'équipe" style="margin-left: 0.25rem; font-size: 0.6rem; background: var(--blue-100); color: var(--blue-800); padding: 0.1rem 0.3rem; border-radius: 0.2rem; font-weight: 700; vertical-align: middle;">Cap.</span>
@@ -1568,7 +1581,7 @@
           </tr>
         
           <tr data-team="Les amis du Relais" onclick="handleContributorClickByElement(this)" style="cursor: pointer;" title="Cliquer pour afficher l'équipe">
-            <td style="text-align: center; font-weight: 700; color: var(--slate-400);">10</td>
+            <td style="text-align: center; font-weight: 700; color: var(--slate-400);">11</td>
             <td style="font-weight: 700; color: var(--slate-900);">
               Voyer
               
@@ -1581,26 +1594,13 @@
           </tr>
         
           <tr data-team="Les étoiles" onclick="handleContributorClickByElement(this)" style="cursor: pointer;" title="Cliquer pour afficher l'équipe">
-            <td style="text-align: center; font-weight: 700; color: var(--slate-400);">11</td>
+            <td style="text-align: center; font-weight: 700; color: var(--slate-400);">12</td>
             <td style="font-weight: 700; color: var(--slate-900);">
               Cloutier
               <span title="Porteur d'espoir" style="margin-left: 0.25rem; font-size: 0.6rem; background: #fef3c7; color: #b45309; border: 1px solid rgba(245, 158, 11, 0.35); padding: 0.08rem 0.3rem; border-radius: 0.2rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.18rem; vertical-align: middle;"><svg width="9" height="9" viewBox="0 0 24 24" fill="#f59e0b" stroke="#d97706" stroke-width="1.5" style="vertical-align: -0.5px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> Espoir</span>
             </td>
             <td style="color: var(--slate-700); font-weight: 500;">Michel</td>
             <td style="color: var(--slate-600);"><span style="max-width: 130px; display: inline-block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Les étoiles</span></td>
-            <td class="tabular-nums" style="text-align: right; font-weight: 800; color: var(--slate-400);">
-              0 $
-            </td>
-          </tr>
-        
-          <tr data-team="Les amis du Relais" onclick="handleContributorClickByElement(this)" style="cursor: pointer;" title="Cliquer pour afficher l'équipe">
-            <td style="text-align: center; font-weight: 700; color: var(--slate-400);">12</td>
-            <td style="font-weight: 700; color: var(--slate-900);">
-              Bernier
-              <span title="Capitaine d'équipe" style="margin-left: 0.25rem; font-size: 0.6rem; background: var(--blue-100); color: var(--blue-800); padding: 0.1rem 0.3rem; border-radius: 0.2rem; font-weight: 700; vertical-align: middle;">Cap.</span><span title="Porteur d'espoir" style="margin-left: 0.25rem; font-size: 0.6rem; background: #fef3c7; color: #b45309; border: 1px solid rgba(245, 158, 11, 0.35); padding: 0.08rem 0.3rem; border-radius: 0.2rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.18rem; vertical-align: middle;"><svg width="9" height="9" viewBox="0 0 24 24" fill="#f59e0b" stroke="#d97706" stroke-width="1.5" style="vertical-align: -0.5px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> Espoir</span>
-            </td>
-            <td style="color: var(--slate-700); font-weight: 500;">Carolle</td>
-            <td style="color: var(--slate-600);"><span style="max-width: 130px; display: inline-block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Les amis du Relais</span></td>
             <td class="tabular-nums" style="text-align: right; font-weight: 800; color: var(--slate-400);">
               0 $
             </td>
@@ -1662,7 +1662,7 @@
           </div>
           <div style="padding-top: 0.5rem; margin-top: 0.25rem; border-top: 1px solid var(--slate-100); display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--slate-500);">
             <span id="all-contrib-footer-count">16 contributeurs</span>
-            <span id="all-contrib-footer-sum" class="tabular-nums" style="font-weight: 700; color: var(--slate-900);">Total : 830 $</span>
+            <span id="all-contrib-footer-sum" class="tabular-nums" style="font-weight: 700; color: var(--slate-900);">Total : 5 960 $</span>
           </div>
         </div>
 
@@ -1702,8 +1702,29 @@
                 </tr>
               </thead>
               <tbody id="all-teams-tbody">
-            <tr data-team="Les étoiles" onclick="openTeamModalByElement(this)" style="cursor: pointer;" title="Cliquer pour afficher la composition">
+            <tr data-team="Les amis du Relais" onclick="openTeamModalByElement(this)" style="cursor: pointer;" title="Cliquer pour afficher la composition">
               <td style="text-align: center; font-weight: 700; color: var(--slate-400);">1</td>
+              <td style="font-weight: 700; color: var(--slate-900);">
+                <div style="max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Les amis du Relais</div>
+                <div style="font-size: 0.65rem; color: var(--slate-400); font-weight: 500;">Capitaine : Carolle Bernier</div>
+              </td>
+              <td class="tabular-nums" style="text-align: center; font-weight: 700; color: var(--slate-700);">
+                <span style="display: inline-flex; align-items: center; gap: 0.2rem; background: var(--slate-100); padding: 0.15rem 0.45rem; border-radius: 0.25rem; font-size: 0.7rem;">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+                  3
+                </span>
+              </td>
+              <td class="tabular-nums" style="text-align: right; color: var(--slate-600); font-weight: 600;">900 $</td>
+              <td class="tabular-nums" style="text-align: right; color: var(--emerald-600); font-weight: 700;">
+                581,1 %
+              </td>
+              <td class="tabular-nums" style="text-align: right; font-weight: 900; color: var(--blue-700);">
+                5 230 $
+              </td>
+            </tr>
+          
+            <tr data-team="Les étoiles" onclick="openTeamModalByElement(this)" style="cursor: pointer;" title="Cliquer pour afficher la composition">
+              <td style="text-align: center; font-weight: 700; color: var(--slate-400);">2</td>
               <td style="font-weight: 700; color: var(--slate-900);">
                 <div style="max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Les étoiles</div>
                 <div style="font-size: 0.65rem; color: var(--slate-400); font-weight: 500;">Capitaine : Karine Cloutier</div>
@@ -1720,27 +1741,6 @@
               </td>
               <td class="tabular-nums" style="text-align: right; font-weight: 900; color: var(--blue-700);">
                 670 $
-              </td>
-            </tr>
-          
-            <tr data-team="Les amis du Relais" onclick="openTeamModalByElement(this)" style="cursor: pointer;" title="Cliquer pour afficher la composition">
-              <td style="text-align: center; font-weight: 700; color: var(--slate-400);">2</td>
-              <td style="font-weight: 700; color: var(--slate-900);">
-                <div style="max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Les amis du Relais</div>
-                <div style="font-size: 0.65rem; color: var(--slate-400); font-weight: 500;">Capitaine : Carolle Bernier</div>
-              </td>
-              <td class="tabular-nums" style="text-align: center; font-weight: 700; color: var(--slate-700);">
-                <span style="display: inline-flex; align-items: center; gap: 0.2rem; background: var(--slate-100); padding: 0.15rem 0.45rem; border-radius: 0.25rem; font-size: 0.7rem;">
-                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
-                  3
-                </span>
-              </td>
-              <td class="tabular-nums" style="text-align: right; color: var(--slate-600); font-weight: 600;">900 $</td>
-              <td class="tabular-nums" style="text-align: right; color: var(--blue-700); font-weight: 700;">
-                11,1 %
-              </td>
-              <td class="tabular-nums" style="text-align: right; font-weight: 900; color: var(--blue-700);">
-                100 $
               </td>
             </tr>
           
@@ -1853,7 +1853,7 @@
           </div>
           <div style="padding-top: 0.5rem; margin-top: 0.25rem; border-top: 1px solid var(--slate-100); display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--slate-500);">
             <span id="all-teams-footer-count">7 équipes</span>
-            <span id="all-teams-footer-sum" class="tabular-nums" style="font-weight: 700; color: var(--slate-900);">Total : 830 $</span>
+            <span id="all-teams-footer-sum" class="tabular-nums" style="font-weight: 700; color: var(--slate-900);">Total : 5 960 $</span>
           </div>
         </div>
       </section>
@@ -1868,8 +1868,8 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--blue-700)" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
             Total du fichier hors ligne
           </div>
-          <div id="offline-kpi-total-amount" class="tabular-nums" style="font-size: 1.55rem; font-weight: 900; color: var(--slate-900); margin-top: 0.35rem; line-height: 1.1;">0,00 $</div>
-          <div id="offline-kpi-total-count" style="font-size: 0.68rem; color: var(--slate-500); margin-top: 0.25rem;">0 transaction</div>
+          <div id="offline-kpi-total-amount" class="tabular-nums" style="font-size: 1.55rem; font-weight: 900; color: var(--slate-900); margin-top: 0.35rem; line-height: 1.1;">5 129,55 $</div>
+          <div id="offline-kpi-total-count" style="font-size: 0.68rem; color: var(--slate-500); margin-top: 0.25rem;">1 transaction</div>
         </div>
 
         <div class="card" style="padding: 0.85rem; border-color: rgba(217, 119, 6, 0.3); background: #fffbeb;">
@@ -1877,8 +1877,8 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
             En attente (ajoutés au total)
           </div>
-          <div id="offline-kpi-pending-amount" class="tabular-nums" style="font-size: 1.55rem; font-weight: 900; color: #b45309; margin-top: 0.35rem; line-height: 1.1;">0,00 $</div>
-          <div id="offline-kpi-pending-count" style="font-size: 0.68rem; color: #92400e; margin-top: 0.25rem;">0 transaction en attente</div>
+          <div id="offline-kpi-pending-amount" class="tabular-nums" style="font-size: 1.55rem; font-weight: 900; color: #b45309; margin-top: 0.35rem; line-height: 1.1;">5 129,55 $</div>
+          <div id="offline-kpi-pending-count" style="font-size: 0.68rem; color: #92400e; margin-top: 0.25rem;">1 transaction en attente</div>
         </div>
 
         <div class="card" style="padding: 0.85rem; border-color: rgba(5, 150, 105, 0.3); background: var(--emerald-50);">
@@ -1934,17 +1934,17 @@
       <section class="card" style="padding: 0.85rem;">
         <div class="custom-scroll" style="overflow-x: auto; border: 1px solid var(--slate-200); border-radius: 0.5rem;">
           <table class="data-table" style="width: 100%; min-width: 900px;">
-            <thead id="offline-table-thead"><tr><th>Transaction hors ligne</th><th style="text-align: center;">Suivi</th></tr></thead>
-            <tbody id="offline-table-tbody"><tr><td colspan="2" style="text-align: center; color: var(--slate-400); padding: 2rem;">Aucune transaction hors ligne enregistrée. Déposez <code>Tx offline.xlsx</code> dans le dossier <code>Offline</code> ou via Options → Charger CSV.</td></tr></tbody>
+            <thead id="offline-table-thead"><tr><th style="white-space: nowrap;">Date du dépôt</th><th style="white-space: nowrap;">Nom de l'équipe</th><th style="white-space: nowrap;">Nom du capitaine</th><th style="white-space: nowrap;">Nom du participant</th><th style="white-space: nowrap;">Prénom du participant</th><th style="white-space: nowrap; text-align: right;">Montant du dépôt</th><th style="white-space: nowrap;">Remarques</th><th style="white-space: nowrap;">Traité</th><th style="white-space: nowrap;">Type</th><th style="white-space: nowrap;">Ticket#</th><th style="text-align: center; white-space: nowrap;">Suivi</th></tr></thead>
+            <tbody id="offline-table-tbody"><tr><td class="tabular-nums" style="white-space: nowrap;">2026-12-29</td><td style="font-weight: 700;">Les amis du relais</td><td>Carolle Bernier</td><td>Bernier</td><td>Carolle</td><td class="tabular-nums" style="text-align: right; font-weight: 800; white-space: nowrap;">5 129,55 $</td><td>Emballage Cadeaux</td><td>—</td><td>Activités</td><td>00930313</td><td style="text-align: center;"><span title="Ajoutée au total en attendant son entrée dans le rapport 3b" style="display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.18rem 0.55rem; border-radius: 9999px; font-size: 0.68rem; font-weight: 800; background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; white-space: nowrap;">⏳ En attente</span></td></tr></tbody>
           </table>
         </div>
         <div style="padding-top: 0.65rem; margin-top: 0.45rem; border-top: 1px solid var(--slate-100); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; font-size: 0.72rem; color: var(--slate-500);">
           <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
-            <span id="offline-footer-count" style="font-weight: 600;">0 transaction</span>
+            <span id="offline-footer-count" style="font-weight: 600;">1 transaction affichée (sur 1)</span>
             <span>·</span>
             <span>Les lignes non complétées de plus de <strong>3 semaines (21 jours)</strong> apparaissent en <strong style="color: #dc2626;">rouge</strong>.</span>
           </div>
-          <span id="offline-footer-sum" class="tabular-nums" style="font-weight: 800; color: var(--slate-900);">Total affiché : 0,00 $</span>
+          <span id="offline-footer-sum" class="tabular-nums" style="font-weight: 800; color: var(--slate-900);">Total affiché : 5 129,55 $</span>
         </div>
       </section>
     </main>
@@ -2328,7 +2328,7 @@
     "participants": 16,
     "teams": 7,
     "solo": 2,
-    "totalDonations": 5960,
+    "totalDonations": 6210,
     "pendingOfflineAmount": 5130,
     "pendingOfflineCount": 1
   },
@@ -2343,8 +2343,8 @@
       "isHope": true,
       "phone": "4505420178",
       "email": "c06bernier@hotmail.com",
-      "totalAmount": 5130,
-      "donorCount": 1,
+      "totalAmount": 5230,
+      "donorCount": 2,
       "fromRegistration": true,
       "offlineAmount": 5129.55
     },
@@ -2358,8 +2358,8 @@
       "isHope": false,
       "phone": "4503476460",
       "email": "mgraveline@hotmail.ca",
-      "totalAmount": 400,
-      "donorCount": 3,
+      "totalAmount": 450,
+      "donorCount": 4,
       "fromRegistration": true,
       "offlineAmount": 0
     },
@@ -2403,6 +2403,21 @@
       "isHope": false,
       "phone": "5142471216",
       "email": "yvespoulette@live.ca",
+      "totalAmount": 100,
+      "donorCount": 1,
+      "fromRegistration": true,
+      "offlineAmount": 0
+    },
+    {
+      "id": null,
+      "firstName": "Yvon",
+      "lastName": "Voyer",
+      "team": "Les amis du Relais",
+      "teamId": null,
+      "isCaptain": false,
+      "isHope": false,
+      "phone": "5142605939",
+      "email": "yvon.voyer@videotron.ca",
       "totalAmount": 100,
       "donorCount": 1,
       "fromRegistration": true,
@@ -2478,21 +2493,6 @@
       "isHope": false,
       "phone": "5149725975",
       "email": "karine_cloutier_1986@hotmail.com",
-      "totalAmount": 0,
-      "donorCount": 0,
-      "fromRegistration": true,
-      "offlineAmount": 0
-    },
-    {
-      "id": null,
-      "firstName": "Yvon",
-      "lastName": "Voyer",
-      "team": "Les amis du Relais",
-      "teamId": null,
-      "isCaptain": false,
-      "isHope": false,
-      "phone": "5142605939",
-      "email": "yvon.voyer@videotron.ca",
       "totalAmount": 0,
       "donorCount": 0,
       "fromRegistration": true,
@@ -2579,7 +2579,7 @@
       "id": null,
       "name": "Les amis du Relais",
       "participants": 3,
-      "amount": 5230,
+      "amount": 5430,
       "goal": 900,
       "teamGoal": 0,
       "cumulativeGoal": 900,
@@ -2593,7 +2593,7 @@
       "id": null,
       "name": "Les étoiles",
       "participants": 5,
-      "amount": 670,
+      "amount": 720,
       "goal": 1500,
       "teamGoal": 0,
       "cumulativeGoal": 1500,
@@ -2679,7 +2679,7 @@
       "id": null,
       "name": "Les amis du Relais",
       "participants": 3,
-      "amount": 5230,
+      "amount": 5430,
       "goal": 900,
       "teamGoal": 0,
       "cumulativeGoal": 900,
@@ -2693,7 +2693,7 @@
       "id": null,
       "name": "Les étoiles",
       "participants": 5,
-      "amount": 670,
+      "amount": 720,
       "goal": 1500,
       "teamGoal": 0,
       "cumulativeGoal": 1500,
@@ -2783,21 +2783,21 @@
     {
       "label": "décembre",
       "year": "2026",
-      "amount": 5860
+      "amount": 6110
     }
   ],
   "diagnostics": {
-    "totalGiftsCount": 8,
-    "matchedGiftsCount": 8,
+    "totalGiftsCount": 11,
+    "matchedGiftsCount": 11,
     "teamGiftsCount": 0,
     "generalGiftsCount": 0,
-    "totalGiftsAmount": 830,
-    "totalTeamsAmount": 5960,
+    "totalGiftsAmount": 1080,
+    "totalTeamsAmount": 6210,
     "offlineTotalCount": 1,
     "offlinePendingCount": 1,
     "offlineCompletedCount": 0,
     "offlinePendingAmount": 5129.55,
-    "reconciliationMessage": "8 dons attribués à 16 marcheurs, 0 dons directs d'équipe, 7 équipes actives. Hors ligne : 1 en attente (5 129,55 $), 0 complétée."
+    "reconciliationMessage": "11 dons attribués à 16 marcheurs, 0 dons directs d'équipe, 7 équipes actives. Hors ligne : 1 en attente (5 129,55 $), 0 complétée."
   },
   "offlineData": {
     "headers": [
@@ -2848,7 +2848,7 @@
     /* ==========================================================================
        2. APPLICATION STATE & STORAGE CONFIG
        ========================================================================== */
-    const APP_BUILD_ID = 'build_20261229_135919';
+    const APP_BUILD_ID = 'build_20261229_170106';
     const STORAGE_KEY = 'relais_pour_la_vie_dashboard_data_v9';
     let appState = null;
     let activeTab = 'dashboard';

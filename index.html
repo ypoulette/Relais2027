@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer=""></script>
   <style>
     /* Reset & Base variables */
     :root {
@@ -401,6 +402,27 @@
       border-color: var(--blue-600) !important;
     }
 
+    /* Offline Transactions Tracking */
+    .offline-row-overdue {
+      background-color: #fef2f2 !important;
+      color: #991b1b !important;
+    }
+    .offline-row-overdue td {
+      color: #991b1b !important;
+      border-top-color: #fecaca !important;
+      border-bottom-color: #fecaca !important;
+    }
+    .offline-row-overdue td:first-child {
+      border-left: 4px solid #dc2626 !important;
+    }
+    .offline-row-overdue:hover {
+      background-color: #fee2e2 !important;
+    }
+    .offline-kpi-alert {
+      border-color: rgba(220, 38, 38, 0.45) !important;
+      background: #fef2f2 !important;
+    }
+
     /* ==========================================================================
        PRINT & PDF STYLING (Landscape report, Page 1: Synthèse, Page 2+: Détails)
        ========================================================================== */
@@ -669,11 +691,16 @@
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 5h20M6 12h12M9 19h6"></path></svg>
               Vue Détaillée
             </button>
+            <button id="tab-btn-offline" class="tab-btn" onclick="switchTab('offline')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><circle cx="12" cy="14" r="3"></circle><path d="M12 12.5V14l1 1"></path></svg>
+              Suivi transaction hors ligne
+              <span id="tab-offline-badge" style="display: none; margin-left: 0.2rem; font-size: 0.62rem; font-weight: 800; padding: 0.08rem 0.38rem; border-radius: 9999px; background: #fef3c7; color: #b45309; line-height: 1.2;">0</span>
+            </button>
           </div>
           <div style="display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; color: var(--slate-600); background: var(--slate-50); border: 1px solid var(--slate-200); padding: 0.25rem 0.65rem; border-radius: 0.375rem;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--slate-400)" stroke-width="2"><path d="M8 2v4M16 2v4M3 10h18"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect></svg>
             <span>Mise à jour :</span>
-            <strong id="header-last-updated" style="color: var(--slate-900); font-weight: 700;">27 décembre 2026</strong>
+            <strong id="header-last-updated" style="color: var(--slate-900); font-weight: 700;">28 décembre 2026</strong>
           </div>
         </div>
         <!-- Menu Style Engrenage (Actions & Réglages) -->
@@ -917,6 +944,7 @@
           <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0.6rem 0;">
             <span id="kpi-total-formatted" class="tabular-nums" style="font-size: 2rem; font-weight: 900; color: var(--slate-900); line-height: 1;">830 $</span>
             <span id="kpi-total-exact" class="tabular-nums" style="font-size: 0.7rem; color: var(--slate-500); margin-top: 0.25rem;">830 $ CAD</span>
+            <div id="kpi-offline-note" style="display: none; font-size: 0.65rem; font-weight: 600; color: #b45309; margin-top: 0.15rem; text-align: center;"></div>
           </div>
         </div>
       </section>
@@ -1831,6 +1859,96 @@
       </section>
     </main>
 
+    <!-- MAIN VIEW 3: Suivi transaction hors ligne -->
+    <main id="view-offline" style="display: none; flex-direction: column; gap: 1rem;">
+      <!-- Offline KPI Summary Cards -->
+      <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.85rem;">
+        <div class="card" style="padding: 0.85rem;">
+          <div style="font-size: 0.72rem; font-weight: 700; color: var(--slate-600); display: flex; align-items: center; gap: 0.4rem;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--blue-700)" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+            Total du fichier hors ligne
+          </div>
+          <div id="offline-kpi-total-amount" class="tabular-nums" style="font-size: 1.55rem; font-weight: 900; color: var(--slate-900); margin-top: 0.35rem; line-height: 1.1;">0,00 $</div>
+          <div id="offline-kpi-total-count" style="font-size: 0.68rem; color: var(--slate-500); margin-top: 0.25rem;">0 transaction</div>
+        </div>
+
+        <div class="card" style="padding: 0.85rem; border-color: rgba(217, 119, 6, 0.3); background: #fffbeb;">
+          <div style="font-size: 0.72rem; font-weight: 700; color: #92400e; display: flex; align-items: center; gap: 0.4rem;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+            En attente (ajoutés au total)
+          </div>
+          <div id="offline-kpi-pending-amount" class="tabular-nums" style="font-size: 1.55rem; font-weight: 900; color: #b45309; margin-top: 0.35rem; line-height: 1.1;">0,00 $</div>
+          <div id="offline-kpi-pending-count" style="font-size: 0.68rem; color: #92400e; margin-top: 0.25rem;">0 transaction en attente</div>
+        </div>
+
+        <div class="card" style="padding: 0.85rem; border-color: rgba(5, 150, 105, 0.3); background: var(--emerald-50);">
+          <div style="font-size: 0.72rem; font-weight: 700; color: #065f46; display: flex; align-items: center; gap: 0.4rem;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--emerald-600)" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+            Complété (rapport 3b)
+          </div>
+          <div id="offline-kpi-completed-amount" class="tabular-nums" style="font-size: 1.55rem; font-weight: 900; color: var(--emerald-700); margin-top: 0.35rem; line-height: 1.1;">0,00 $</div>
+          <div id="offline-kpi-completed-count" style="font-size: 0.68rem; color: #065f46; margin-top: 0.25rem;">0 incluse dans le rapport 3b</div>
+        </div>
+
+        <div id="offline-kpi-overdue-card" class="card" style="padding: 0.85rem;">
+          <div style="font-size: 0.72rem; font-weight: 700; color: #991b1b; display: flex; align-items: center; gap: 0.4rem;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2.5"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            En retard (&gt; 3 semaines)
+          </div>
+          <div id="offline-kpi-overdue-count" class="tabular-nums" style="font-size: 1.55rem; font-weight: 900; color: #dc2626; margin-top: 0.35rem; line-height: 1.1;">0</div>
+          <div id="offline-kpi-overdue-amount" class="tabular-nums" style="font-size: 0.68rem; color: #991b1b; margin-top: 0.25rem;">0,00 $ à suivre</div>
+        </div>
+      </section>
+
+      <!-- Toolbar & Filters -->
+      <section class="card" style="padding: 0.85rem 1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;">
+        <div>
+          <h2 style="font-size: 1rem; font-weight: 800; color: var(--slate-900); line-height: 1.2;">Suivi transaction hors ligne</h2>
+          <p style="font-size: 0.7rem; color: var(--slate-500); margin-top: 0.15rem;">
+            Source : <code>Offline/Tx offline.xlsx</code> · Rapprochement automatique avec le rapport 3b (<code>Gift Type = offline</code>, montant et équipe).
+          </p>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;">
+          <div class="tab-group">
+            <button id="offline-filter-all" class="tab-btn active" onclick="setOfflineFilter('all')" style="padding: 0.3rem 0.65rem; font-size: 0.72rem;">Toutes</button>
+            <button id="offline-filter-pending" class="tab-btn" onclick="setOfflineFilter('pending')" style="padding: 0.3rem 0.65rem; font-size: 0.72rem;">En attente</button>
+            <button id="offline-filter-overdue" class="tab-btn" onclick="setOfflineFilter('overdue')" style="padding: 0.3rem 0.65rem; font-size: 0.72rem;">En retard (&gt; 3 sem.)</button>
+            <button id="offline-filter-completed" class="tab-btn" onclick="setOfflineFilter('completed')" style="padding: 0.3rem 0.65rem; font-size: 0.72rem;">Complété</button>
+          </div>
+
+          <div style="position: relative; width: 220px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--slate-400)" stroke-width="2.5" style="position: absolute; left: 0.65rem; top: 50%; transform: translateY(-50%);"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+            <input id="offline-search-input" type="text" placeholder="Rechercher..." oninput="handleOfflineSearch(this.value)" style="width: 100%; padding: 0.38rem 1.8rem 0.38rem 2rem; font-size: 0.75rem; border: 1px solid var(--slate-200); border-radius: 0.375rem; background: var(--slate-50); outline: none;">
+            <button id="offline-search-clear" onclick="clearOfflineSearch()" style="display: none; position: absolute; right: 0.5rem; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: var(--slate-400); font-size: 0.9rem;">×</button>
+          </div>
+
+          <button class="btn btn-secondary" onclick="exportOfflineCSV()" style="padding: 0.38rem 0.7rem; font-size: 0.72rem; display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 700;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Exporter CSV
+          </button>
+        </div>
+      </section>
+
+      <!-- Full Offline Transactions Table -->
+      <section class="card" style="padding: 0.85rem;">
+        <div class="custom-scroll" style="overflow-x: auto; border: 1px solid var(--slate-200); border-radius: 0.5rem;">
+          <table class="data-table" style="width: 100%; min-width: 900px;">
+            <thead id="offline-table-thead"><tr><th>Transaction hors ligne</th><th style="text-align: center;">Suivi</th></tr></thead>
+            <tbody id="offline-table-tbody"><tr><td colspan="2" style="text-align: center; color: var(--slate-400); padding: 2rem;">Aucune transaction hors ligne enregistrée. Déposez <code>Tx offline.xlsx</code> dans le dossier <code>Offline</code> ou via Options → Charger CSV.</td></tr></tbody>
+          </table>
+        </div>
+        <div style="padding-top: 0.65rem; margin-top: 0.45rem; border-top: 1px solid var(--slate-100); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; font-size: 0.72rem; color: var(--slate-500);">
+          <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+            <span id="offline-footer-count" style="font-weight: 600;">0 transaction</span>
+            <span>·</span>
+            <span>Les lignes non complétées de plus de <strong>3 semaines (21 jours)</strong> apparaissent en <strong style="color: #dc2626;">rouge</strong>.</span>
+          </div>
+          <span id="offline-footer-sum" class="tabular-nums" style="font-weight: 800; color: var(--slate-900);">Total affiché : 0,00 $</span>
+        </div>
+      </section>
+    </main>
+
     <!-- Footer -->
     <footer class="no-print" style="padding-top: 0.5rem; font-size: 0.75rem; color: var(--slate-500); border-top: 1px solid rgba(226, 232, 240, 0.7); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem;">
       <div style="display: flex; align-items: center; gap: 0.5rem;">
@@ -1992,6 +2110,19 @@
             </div>
             <input type="file" id="file-input-teams" accept=".csv" onchange="handleSingleFileSelected(this.files[0], 'teams')" style="font-size: 0.75rem; width: 100%;">
             <div id="slot-desc-teams" style="font-size: 0.68rem; color: var(--slate-500); margin-top: 0.25rem;">Totaux officiels par équipe, capitaines et nombre de membres.</div>
+          </div>
+
+          <!-- Slot 4: Offline Transactions (Optional) -->
+          <div class="card" style="padding: 0.75rem; background: #fffbeb; border-color: rgba(217, 119, 6, 0.25);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
+              <span style="font-weight: 700; color: #92400e; display: flex; align-items: center; gap: 0.4rem;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><circle cx="12" cy="14" r="2.5"></circle></svg>
+                4. Transactions hors ligne — optionnel (Tx offline.xlsx / .csv)
+              </span>
+              <span id="slot-status-offline" style="font-size: 0.65rem; font-weight: 700; color: var(--slate-400);">Non sélectionné</span>
+            </div>
+            <input type="file" id="file-input-offline" accept=".xlsx,.xls,.csv" onchange="handleSingleFileSelected(this.files[0], 'offline')" style="font-size: 0.75rem; width: 100%;">
+            <div id="slot-desc-offline" style="font-size: 0.68rem; color: #92400e; margin-top: 0.25rem;">Si non sélectionné, les transactions hors ligne déjà chargées sont conservées et revérifiées.</div>
           </div>
         </div>
 
@@ -2187,7 +2318,7 @@
        1. REFERENCE CAMPAIGN DATA (Relais pour la vie 2027)
        ========================================================================== */
     const REFERENCE_DATA = {
-  "lastUpdated": "28 décembre 2026",
+  "lastUpdated": "29 décembre 2026",
   "targets": {
     "participants": 175,
     "teams": 35,
@@ -2197,9 +2328,26 @@
     "participants": 16,
     "teams": 7,
     "solo": 2,
-    "totalDonations": 830
+    "totalDonations": 5960,
+    "pendingOfflineAmount": 5130,
+    "pendingOfflineCount": 1
   },
   "topContributors": [
+    {
+      "id": null,
+      "firstName": "Carolle",
+      "lastName": "Bernier",
+      "team": "Les amis du Relais",
+      "teamId": null,
+      "isCaptain": true,
+      "isHope": true,
+      "phone": "4505420178",
+      "email": "c06bernier@hotmail.com",
+      "totalAmount": 5130,
+      "donorCount": 1,
+      "fromRegistration": true,
+      "offlineAmount": 5129.55
+    },
     {
       "id": null,
       "firstName": "Micheline",
@@ -2212,7 +2360,8 @@
       "email": "mgraveline@hotmail.ca",
       "totalAmount": 400,
       "donorCount": 3,
-      "fromRegistration": true
+      "fromRegistration": true,
+      "offlineAmount": 0
     },
     {
       "id": null,
@@ -2226,7 +2375,8 @@
       "email": "rheocloutier@hotmail.com",
       "totalAmount": 150,
       "donorCount": 1,
-      "fromRegistration": true
+      "fromRegistration": true,
+      "offlineAmount": 0
     },
     {
       "id": null,
@@ -2240,7 +2390,8 @@
       "email": "nancy_cloutier73@hotmail.com",
       "totalAmount": 120,
       "donorCount": 1,
-      "fromRegistration": true
+      "fromRegistration": true,
+      "offlineAmount": 0
     },
     {
       "id": null,
@@ -2254,7 +2405,8 @@
       "email": "yvespoulette@live.ca",
       "totalAmount": 100,
       "donorCount": 1,
-      "fromRegistration": true
+      "fromRegistration": true,
+      "offlineAmount": 0
     },
     {
       "id": null,
@@ -2268,7 +2420,8 @@
       "email": "denis.r@videotron.ca",
       "totalAmount": 50,
       "donorCount": 1,
-      "fromRegistration": true
+      "fromRegistration": true,
+      "offlineAmount": 0
     },
     {
       "id": "15621660",
@@ -2282,7 +2435,8 @@
       "email": "alexisdaline@gmail.com",
       "totalAmount": 10,
       "donorCount": 1,
-      "fromRegistration": false
+      "fromRegistration": false,
+      "offlineAmount": 0
     },
     {
       "id": null,
@@ -2296,7 +2450,8 @@
       "email": "guilbert.nancy@sympatico.ca",
       "totalAmount": 0,
       "donorCount": 0,
-      "fromRegistration": true
+      "fromRegistration": true,
+      "offlineAmount": 0
     },
     {
       "id": null,
@@ -2310,7 +2465,8 @@
       "email": "samsonjo@hotmail.com",
       "totalAmount": 0,
       "donorCount": 0,
-      "fromRegistration": true
+      "fromRegistration": true,
+      "offlineAmount": 0
     },
     {
       "id": null,
@@ -2324,7 +2480,8 @@
       "email": "karine_cloutier_1986@hotmail.com",
       "totalAmount": 0,
       "donorCount": 0,
-      "fromRegistration": true
+      "fromRegistration": true,
+      "offlineAmount": 0
     },
     {
       "id": null,
@@ -2338,7 +2495,8 @@
       "email": "yvon.voyer@videotron.ca",
       "totalAmount": 0,
       "donorCount": 0,
-      "fromRegistration": true
+      "fromRegistration": true,
+      "offlineAmount": 0
     },
     {
       "id": null,
@@ -2352,21 +2510,8 @@
       "email": "michelcloutier1948@yahoo.ca",
       "totalAmount": 0,
       "donorCount": 0,
-      "fromRegistration": true
-    },
-    {
-      "id": null,
-      "firstName": "Carolle",
-      "lastName": "Bernier",
-      "team": "Les amis du Relais",
-      "teamId": null,
-      "isCaptain": true,
-      "isHope": true,
-      "phone": "4505420178",
-      "email": "c06bernier@hotmail.com",
-      "totalAmount": 0,
-      "donorCount": 0,
-      "fromRegistration": true
+      "fromRegistration": true,
+      "offlineAmount": 0
     },
     {
       "id": null,
@@ -2380,7 +2525,8 @@
       "email": "guylaine_vallee14@hotmail.ca",
       "totalAmount": 0,
       "donorCount": 0,
-      "fromRegistration": true
+      "fromRegistration": true,
+      "offlineAmount": 0
     },
     {
       "id": null,
@@ -2394,7 +2540,8 @@
       "email": "oned2010@outlook.com",
       "totalAmount": 0,
       "donorCount": 0,
-      "fromRegistration": true
+      "fromRegistration": true,
+      "offlineAmount": 0
     },
     {
       "id": null,
@@ -2408,7 +2555,8 @@
       "email": "francoishalle@sympatico.ca",
       "totalAmount": 0,
       "donorCount": 0,
-      "fromRegistration": true
+      "fromRegistration": true,
+      "offlineAmount": 0
     },
     {
       "id": null,
@@ -2422,12 +2570,27 @@
       "email": "petitemaryseperso@gmail.com",
       "totalAmount": 0,
       "donorCount": 0,
-      "fromRegistration": true
+      "fromRegistration": true,
+      "offlineAmount": 0
     }
   ],
   "allTeams": [
     {
       "id": null,
+      "name": "Les amis du Relais",
+      "participants": 3,
+      "amount": 5230,
+      "goal": 900,
+      "teamGoal": 0,
+      "cumulativeGoal": 900,
+      "captain": "Carolle Bernier",
+      "captainPhone": "4505420178",
+      "captainEmail": "c06bernier@hotmail.com",
+      "directDonations": 0,
+      "offlineAmount": 5129.55
+    },
+    {
+      "id": null,
       "name": "Les étoiles",
       "participants": 5,
       "amount": 670,
@@ -2437,20 +2600,8 @@
       "captain": "Karine Cloutier",
       "captainPhone": "4503476460",
       "captainEmail": "mgraveline@hotmail.ca",
-      "directDonations": 0
-    },
-    {
-      "id": null,
-      "name": "Les amis du Relais",
-      "participants": 3,
-      "amount": 100,
-      "goal": 900,
-      "teamGoal": 0,
-      "cumulativeGoal": 900,
-      "captain": "Carolle Bernier",
-      "captainPhone": "4505420178",
-      "captainEmail": "c06bernier@hotmail.com",
-      "directDonations": 0
+      "directDonations": 0,
+      "offlineAmount": 0
     },
     {
       "id": null,
@@ -2463,7 +2614,8 @@
       "captain": "Denis Roger",
       "captainPhone": "4505254198",
       "captainEmail": "denis.r@videotron.ca",
-      "directDonations": 0
+      "directDonations": 0,
+      "offlineAmount": 0
     },
     {
       "id": null,
@@ -2476,7 +2628,8 @@
       "captain": "Nancy Guilbert",
       "captainPhone": "5145910219",
       "captainEmail": "guilbert.nancy@sympatico.ca",
-      "directDonations": 0
+      "directDonations": 0,
+      "offlineAmount": 0
     },
     {
       "id": null,
@@ -2489,7 +2642,8 @@
       "captain": "Clémence Justine Eugénie Parent Corbeil Bérubé",
       "captainPhone": "5149229560",
       "captainEmail": "oned2010@outlook.com",
-      "directDonations": 0
+      "directDonations": 0,
+      "offlineAmount": 0
     },
     {
       "id": null,
@@ -2502,7 +2656,8 @@
       "captain": "Johanne Samson",
       "captainPhone": "4505459061",
       "captainEmail": "samsonjo@hotmail.com",
-      "directDonations": 0
+      "directDonations": 0,
+      "offlineAmount": 0
     },
     {
       "id": null,
@@ -2515,12 +2670,27 @@
       "captain": "Maryse Phaneuf",
       "captainPhone": "5146290979",
       "captainEmail": "petitemaryseperso@gmail.com",
-      "directDonations": 0
+      "directDonations": 0,
+      "offlineAmount": 0
     }
   ],
   "topTeams": [
     {
       "id": null,
+      "name": "Les amis du Relais",
+      "participants": 3,
+      "amount": 5230,
+      "goal": 900,
+      "teamGoal": 0,
+      "cumulativeGoal": 900,
+      "captain": "Carolle Bernier",
+      "captainPhone": "4505420178",
+      "captainEmail": "c06bernier@hotmail.com",
+      "directDonations": 0,
+      "offlineAmount": 5129.55
+    },
+    {
+      "id": null,
       "name": "Les étoiles",
       "participants": 5,
       "amount": 670,
@@ -2530,20 +2700,8 @@
       "captain": "Karine Cloutier",
       "captainPhone": "4503476460",
       "captainEmail": "mgraveline@hotmail.ca",
-      "directDonations": 0
-    },
-    {
-      "id": null,
-      "name": "Les amis du Relais",
-      "participants": 3,
-      "amount": 100,
-      "goal": 900,
-      "teamGoal": 0,
-      "cumulativeGoal": 900,
-      "captain": "Carolle Bernier",
-      "captainPhone": "4505420178",
-      "captainEmail": "c06bernier@hotmail.com",
-      "directDonations": 0
+      "directDonations": 0,
+      "offlineAmount": 0
     },
     {
       "id": null,
@@ -2556,7 +2714,8 @@
       "captain": "Denis Roger",
       "captainPhone": "4505254198",
       "captainEmail": "denis.r@videotron.ca",
-      "directDonations": 0
+      "directDonations": 0,
+      "offlineAmount": 0
     },
     {
       "id": null,
@@ -2569,7 +2728,8 @@
       "captain": "Nancy Guilbert",
       "captainPhone": "5145910219",
       "captainEmail": "guilbert.nancy@sympatico.ca",
-      "directDonations": 0
+      "directDonations": 0,
+      "offlineAmount": 0
     },
     {
       "id": null,
@@ -2582,7 +2742,8 @@
       "captain": "Clémence Justine Eugénie Parent Corbeil Bérubé",
       "captainPhone": "5149229560",
       "captainEmail": "oned2010@outlook.com",
-      "directDonations": 0
+      "directDonations": 0,
+      "offlineAmount": 0
     },
     {
       "id": null,
@@ -2595,7 +2756,8 @@
       "captain": "Johanne Samson",
       "captainPhone": "4505459061",
       "captainEmail": "samsonjo@hotmail.com",
-      "directDonations": 0
+      "directDonations": 0,
+      "offlineAmount": 0
     },
     {
       "id": null,
@@ -2608,7 +2770,8 @@
       "captain": "Maryse Phaneuf",
       "captainPhone": "5146290979",
       "captainEmail": "petitemaryseperso@gmail.com",
-      "directDonations": 0
+      "directDonations": 0,
+      "offlineAmount": 0
     }
   ],
   "monthlyProgress": [
@@ -2620,7 +2783,7 @@
     {
       "label": "décembre",
       "year": "2026",
-      "amount": 730
+      "amount": 5860
     }
   ],
   "diagnostics": {
@@ -2629,15 +2792,63 @@
     "teamGiftsCount": 0,
     "generalGiftsCount": 0,
     "totalGiftsAmount": 830,
-    "totalTeamsAmount": 830,
-    "reconciliationMessage": "8 dons attribués à 16 marcheurs, 0 dons directs d'équipe, 7 équipes actives."
+    "totalTeamsAmount": 5960,
+    "offlineTotalCount": 1,
+    "offlinePendingCount": 1,
+    "offlineCompletedCount": 0,
+    "offlinePendingAmount": 5129.55,
+    "reconciliationMessage": "8 dons attribués à 16 marcheurs, 0 dons directs d'équipe, 7 équipes actives. Hors ligne : 1 en attente (5 129,55 $), 0 complétée."
+  },
+  "offlineData": {
+    "headers": [
+      "Date du dépôt",
+      "Nom de l'équipe",
+      "Nom du capitaine",
+      "Nom du participant",
+      "Prénom du participant",
+      "Montant du dépôt",
+      "Remarques",
+      "Traité",
+      "Type",
+      "Ticket#"
+    ],
+    "rows": [
+      {
+        "raw": {
+          "Date du dépôt": "2026-12-29",
+          "Nom de l'équipe": "Les amis du relais",
+          "Nom du capitaine": "Carolle Bernier",
+          "Nom du participant": "Bernier",
+          "Prénom du participant": "Carolle",
+          "Montant du dépôt": 5129.55,
+          "Remarques": "Emballage Cadeaux",
+          "Traité": "",
+          "Type": "Activités",
+          "Ticket#": "00930313"
+        },
+        "dateISO": "2026-12-29",
+        "dateDisplay": "2026-12-29",
+        "team": "Les amis du relais",
+        "captain": "Carolle Bernier",
+        "lastName": "Bernier",
+        "firstName": "Carolle",
+        "amount": 5129.55,
+        "status": "En attente",
+        "matchedDate": ""
+      }
+    ],
+    "totalAmount": 5129.55,
+    "pendingAmount": 5129.55,
+    "completedAmount": 0,
+    "pendingCount": 1,
+    "completedCount": 0
   }
 };
 
     /* ==========================================================================
        2. APPLICATION STATE & STORAGE CONFIG
        ========================================================================== */
-    const APP_BUILD_ID = 'build_20261228_170052';
+    const APP_BUILD_ID = 'build_20261229_135919';
     const STORAGE_KEY = 'relais_pour_la_vie_dashboard_data_v9';
     let appState = null;
     let activeTab = 'dashboard';
@@ -2648,6 +2859,8 @@
     let sortContribDir = 'desc';
     let sortTeamField = 'amount';
     let sortTeamDir = 'desc';
+    let offlineFilter = 'all';
+    let offlineSearchQuery = '';
 
     function getReferenceSignature() {
       return [
@@ -2657,6 +2870,8 @@
         (REFERENCE_DATA.targets && REFERENCE_DATA.targets.participants) || 0,
         (REFERENCE_DATA.targets && REFERENCE_DATA.targets.teams) || 0,
         (REFERENCE_DATA.kpis && REFERENCE_DATA.kpis.totalDonations) || 0,
+        (REFERENCE_DATA.kpis && REFERENCE_DATA.kpis.pendingOfflineAmount) || 0,
+        (REFERENCE_DATA.offlineData && REFERENCE_DATA.offlineData.rows ? REFERENCE_DATA.offlineData.rows.length : 0),
         (REFERENCE_DATA.topContributors ? REFERENCE_DATA.topContributors.length : 0),
         (REFERENCE_DATA.allTeams ? REFERENCE_DATA.allTeams.length : 0)
       ].join('::');
@@ -2666,7 +2881,8 @@
     let uploadedFiles = {
       gifts: null,
       participants: null,
-      teams: null
+      teams: null,
+      offline: null
     };
 
     /* ==========================================================================
@@ -2683,6 +2899,59 @@
     function formatCurrencyExact(amount) {
       if (isNaN(amount) || amount === null || amount === undefined) return '0 $';
       return Math.round(amount).toLocaleString('fr-CA').replace(/\s/g, ' ') + ' $';
+    }
+
+    function formatCurrencyCents(amount) {
+      if (isNaN(amount) || amount === null || amount === undefined) return '0,00 $';
+      return Number(amount).toLocaleString('fr-CA', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/\s/g, ' ') + ' $';
+    }
+
+    function parseOfflineDateISO(val) {
+      if (val === null || val === undefined || val === '') return null;
+      let yr, mo, day;
+      if (val instanceof Date && !isNaN(val.getTime())) {
+        yr = val.getFullYear(); mo = val.getMonth() + 1; day = val.getDate();
+      } else if (typeof val === 'number' && val > 20000 && val < 80000) {
+        // Excel serial date (1900 epoch)
+        let utcDays = Math.floor(val - 25569);
+        let d = new Date(utcDays * 86400 * 1000);
+        yr = d.getUTCFullYear(); mo = d.getUTCMonth() + 1; day = d.getUTCDate();
+      } else {
+        let s = String(val).trim();
+        let mIso = s.match(/^(\d{4})[-\/\.](\d{1,2})[-\/\.](\d{1,2})/);
+        if (mIso) {
+          yr = parseInt(mIso[1], 10); mo = parseInt(mIso[2], 10); day = parseInt(mIso[3], 10);
+        } else {
+          let mSlash = s.match(/^(\d{1,2})[-\/\.](\d{1,2})[-\/\.](\d{2,4})/);
+          if (mSlash) {
+            let p1 = parseInt(mSlash[1], 10);
+            let p2 = parseInt(mSlash[2], 10);
+            yr = parseInt(mSlash[3], 10);
+            if (yr < 100) yr += 2000;
+            // Excel Tx offline uses M/D/YYYY format; if p1 > 12 assume DD/MM/YYYY
+            if (p1 > 12 && p2 <= 12) { day = p1; mo = p2; }
+            else { mo = p1; day = p2; }
+          } else {
+            let d = new Date(s);
+            if (isNaN(d.getTime())) return null;
+            yr = d.getFullYear(); mo = d.getMonth() + 1; day = d.getDate();
+          }
+        }
+      }
+      if (!yr || !mo || !day || mo < 1 || mo > 12 || day < 1 || day > 31) return null;
+      let pad = n => String(n).padStart(2, '0');
+      let iso = `${yr}-${pad(mo)}-${pad(day)}`;
+      return { iso, display: iso, year: String(yr), month: mo };
+    }
+
+    function computeDaysSince(isoDate) {
+      if (!isoDate) return null;
+      let m = String(isoDate).match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (!m) return null;
+      let txDate = new Date(parseInt(m[1], 10), parseInt(m[2], 10) - 1, parseInt(m[3], 10));
+      let now = new Date();
+      let today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      return Math.floor((today.getTime() - txDate.getTime()) / (1000 * 60 * 60 * 24));
     }
 
     function formatNumber(num) {
@@ -2932,6 +3201,7 @@
     /* Auto-detect file type based on headers or filename */
     function detectCSVType(fileName, rows) {
       let fn = fileName.toLowerCase();
+      if (fn.includes('offline') || fn.includes('hors') || fn.includes('dépôt') || fn.includes('depot') || fn.endsWith('.xlsx') || fn.endsWith('.xls')) return 'offline';
       if (fn.includes('gift') || fn.includes('don')) return 'gifts';
       if (fn.includes('participant') || fn.includes('registration') || fn.includes('inscription')) return 'participants';
       if (fn.includes('team') || fn.includes('équipe') || fn.includes('equipe')) return 'teams';
@@ -2939,6 +3209,7 @@
       if (rows && rows.length > 0) {
         let first = rows[0];
         let keys = Object.keys(first).join(' ').toLowerCase();
+        if (keys.includes('ticket#') || keys.includes('date du dépôt') || keys.includes('montant du dépôt') || keys.includes('traité')) return 'offline';
         if (keys.includes('gift amount') || keys.includes('montant du don') || keys.includes('gift date') || keys.includes('payment method')) return 'gifts';
         if (keys.includes('registration status') || keys.includes('participation type') || keys.includes('participant id')) return 'participants';
         if (keys.includes('team captain') || keys.includes('capitaine') || keys.includes('team id')) return 'teams';
@@ -3089,6 +3360,7 @@
       let matchedCount = 0;
       let teamGiftsCount = 0;
       let generalGiftsCount = 0;
+      let offlineGifts3b = [];
 
       if (parsedGifts && parsedGifts.length > 0) {
         // Reset amounts if we have full gift details to reconstruct accurately
@@ -3098,6 +3370,8 @@
           let amount = extractAmount(row, [/gift\s*amount/i, /transaction\s*amount/i, /amount/i, /montant/i, /somme/i]);
           if (amount <= 0 || isNaN(amount)) return;
           totalGiftsSum += amount;
+
+          let giftType = extractField(row, [/^gift\s*type$/i, /type\s*(de\s*)?don/i]);
 
           // Track date
           let dateStr = extractField(row, [/date/i]);
@@ -3165,6 +3439,19 @@
             if (plTrim.toLowerCase().startsWith(pfTrim.toLowerCase() + ' ') && plTrim.length > pfTrim.length + 1) {
               pLast = plTrim.slice(pfTrim.length).trim();
             }
+          }
+
+          // Collect offline gifts from 3b report for matching against Tx offline.xlsx
+          if (/offline|hors[\s-]*ligne/i.test(giftType || '')) {
+            offlineGifts3b.push({
+              amount: Math.round(amount * 100) / 100,
+              team: gTeam || '',
+              teamNorm: normalizeText(gTeam || ''),
+              firstName: pFirst || '',
+              lastName: pLast || '',
+              date: dateStr || '',
+              used: false
+            });
           }
 
           let isPlaceholder = isPlaceholderName(pFirst, pLast, pFull);
@@ -3356,16 +3643,168 @@
         team.directDonations = Math.max(0, Math.round(team.amount - membersSum));
       });
 
-      // 5. Final Campaign Metrics Calculation
-      let teamsTotal = allTeamsList.reduce((acc, t) => acc + (t.amount || 0), 0);
-      let soloTotal = participantList
+      // Online campaign total before pending offline additions
+      let onlineTeamsTotal = allTeamsList.reduce((acc, t) => acc + (t.amount || 0), 0);
+      let onlineSoloTotal = participantList
         .filter(p => p.team === 'Marcheur solo')
         .reduce((acc, p) => acc + (p.totalAmount || 0), 0);
-      let calculatedCampaignTotal = Math.round(teamsTotal + soloTotal + generalDonations);
-
-      if (totalGiftsSum > calculatedCampaignTotal) {
-        calculatedCampaignTotal = Math.round(totalGiftsSum);
+      let onlineCampaignTotal = Math.round(onlineTeamsTotal + onlineSoloTotal + generalDonations);
+      if (totalGiftsSum > onlineCampaignTotal) {
+        onlineCampaignTotal = Math.round(totalGiftsSum);
       }
+
+      // Reset offline tracking amounts on participants and teams before applying pending offline tx
+      participantList.forEach(p => { p.offlineAmount = 0; });
+      allTeamsList.forEach(t => { t.offlineAmount = 0; });
+
+      // 4.5 Process Offline Transactions (Tx offline.xlsx / .csv)
+      let offlineSource = null;
+      if (rawFiles && rawFiles.offline && Array.isArray(rawFiles.offline.rows)) {
+        offlineSource = rawFiles.offline;
+      } else if (existingData && existingData.offlineData && Array.isArray(existingData.offlineData.rows)) {
+        offlineSource = existingData.offlineData;
+      }
+
+      let processedOfflineRows = [];
+      let offlineHeaders = (offlineSource && Array.isArray(offlineSource.headers)) ? offlineSource.headers.slice() : [];
+      let offlineTotalAmount = 0;
+      let pendingOfflineAmount = 0;
+      let completedOfflineAmount = 0;
+      let pendingOfflineCount = 0;
+      let completedOfflineCount = 0;
+      let hasFreshGifts = !!(parsedGifts && parsedGifts.length > 0);
+
+      if (offlineSource && offlineSource.rows.length > 0) {
+        if (offlineHeaders.length === 0) {
+          let firstObj = offlineSource.rows[0].raw || offlineSource.rows[0];
+          if (firstObj && typeof firstObj === 'object') {
+            offlineHeaders = Object.keys(firstObj);
+          }
+        }
+
+        offlineSource.rows.forEach((entry, idx) => {
+          let rawRow = (entry && entry.raw && typeof entry.raw === 'object') ? entry.raw : entry;
+          if (!rawRow || typeof rawRow !== 'object') return;
+
+          let dateRaw = extractField(rawRow, [/^date/i]);
+          let parsedDate = parseOfflineDateISO(dateRaw || (entry && entry.dateISO));
+          let team = extractField(rawRow, [/nom\s*(de\s*l['’])?équipe/i, /équipe|equipe|team/i]);
+          let teamNorm = normalizeText(team);
+          let captain = extractField(rawRow, [/capitaine|captain/i]);
+          let lastName = extractField(rawRow, [/nom\s*(du\s*)?participant/i]);
+          let firstName = extractField(rawRow, [/pr[eé]nom/i]);
+          let txAmountRaw = extractAmount(rawRow, [/montant/i, /amount/i]);
+          let txAmount = Math.round((txAmountRaw || 0) * 100) / 100;
+
+          let hasText = Object.values(rawRow).some(v => v !== null && v !== undefined && String(v).trim() !== '');
+          if (txAmount <= 0 && !hasText) return;
+
+          offlineTotalAmount = Math.round((offlineTotalAmount + txAmount) * 100) / 100;
+
+          let status = 'En attente';
+          let matchedDate = '';
+          let isSoloTx = !teamNorm || /solo|individuel|individual|aucun|none|sans\s*équipe/i.test(team);
+
+          if (hasFreshGifts && txAmount > 0) {
+            let candidates = offlineGifts3b.filter(g => {
+              if (g.used) return false;
+              if (Math.abs(g.amount - txAmount) >= 0.01) return false;
+              if (!isSoloTx) {
+                return g.teamNorm === teamNorm;
+              } else {
+                let gIsSolo = !g.teamNorm || /solo|individuel|individual|aucun|none/i.test(g.team || '');
+                if (!gIsSolo) return false;
+                if (lastName && g.lastName) {
+                  return normalizeText(g.lastName) === normalizeText(lastName);
+                }
+                return true;
+              }
+            });
+
+            if (candidates.length > 0) {
+              let chosen = candidates[0];
+              if (candidates.length > 1 && lastName) {
+                let lnNorm = normalizeText(lastName);
+                let byName = candidates.find(g => normalizeText(g.lastName) === lnNorm);
+                if (byName) chosen = byName;
+              }
+              chosen.used = true;
+              status = 'Complété';
+              matchedDate = chosen.date || '';
+            }
+          } else if (!hasFreshGifts && entry && entry.status) {
+            // Preserve prior match status when no new 3b CSV was uploaded
+            status = entry.status;
+            matchedDate = entry.matchedDate || '';
+          }
+
+          if (status === 'Complété') {
+            completedOfflineCount++;
+            completedOfflineAmount = Math.round((completedOfflineAmount + txAmount) * 100) / 100;
+          } else {
+            pendingOfflineCount++;
+            pendingOfflineAmount = Math.round((pendingOfflineAmount + txAmount) * 100) / 100;
+
+            // Add pending offline amount to existing participant (if found)
+            let matchedP = null;
+            if (firstName || lastName) {
+              let pk1 = normalizeText(firstName) + '_' + normalizeText(lastName);
+              let pk2 = normalizeText(lastName) + '_' + normalizeText(firstName);
+              matchedP = participantsMap.get(pk1) || participantsMap.get(pk2) || null;
+            }
+            if (matchedP) {
+              matchedP.totalAmount = Math.round(((matchedP.totalAmount || 0) + txAmount) * 100) / 100;
+              matchedP.offlineAmount = Math.round(((matchedP.offlineAmount || 0) + txAmount) * 100) / 100;
+              matchedP.donorCount = (matchedP.donorCount || 0) + 1;
+            }
+
+            // Add pending offline amount to existing team (if found)
+            let targetTeamNorm = teamNorm;
+            if (!targetTeamNorm && matchedP && matchedP.team && matchedP.team !== 'Marcheur solo') {
+              targetTeamNorm = normalizeText(matchedP.team);
+            }
+            let matchedTeam = targetTeamNorm ? teamsMap.get(targetTeamNorm) : null;
+            if (matchedTeam) {
+              matchedTeam.amount = Math.round(((matchedTeam.amount || 0) + txAmount) * 100) / 100;
+              matchedTeam.offlineAmount = Math.round(((matchedTeam.offlineAmount || 0) + txAmount) * 100) / 100;
+              let belongsToTeam = matchedP && normalizeText(matchedP.team) === targetTeamNorm;
+              if (!belongsToTeam) {
+                matchedTeam.directDonations = Math.round(((matchedTeam.directDonations || 0) + txAmount) * 100) / 100;
+              }
+            }
+
+            // Add pending offline amount to monthly progress
+            if (parsedDate) {
+              let mKey = `${parsedDate.year}-${String(parsedDate.month).padStart(2, '0')}`;
+              monthlyDonations.set(mKey, (monthlyDonations.get(mKey) || 0) + txAmount);
+            }
+          }
+
+          processedOfflineRows.push({
+            raw: rawRow,
+            dateISO: parsedDate ? parsedDate.iso : '',
+            dateDisplay: parsedDate ? parsedDate.display : (dateRaw || ''),
+            team: team || '',
+            captain: captain || '',
+            lastName: lastName || '',
+            firstName: firstName || '',
+            amount: txAmount,
+            status: status,
+            matchedDate: matchedDate
+          });
+        });
+      }
+
+      // Round participant & team amounts cleanly for display consistency
+      participantList.forEach(p => { p.totalAmount = Math.round(p.totalAmount || 0); });
+      allTeamsList.forEach(t => {
+        t.amount = Math.round(t.amount || 0);
+        t.directDonations = Math.round(t.directDonations || 0);
+      });
+
+      // 5. Final Campaign Metrics Calculation
+      let teamsTotal = allTeamsList.reduce((acc, t) => acc + (t.amount || 0), 0);
+      let calculatedCampaignTotal = Math.round(onlineCampaignTotal + pendingOfflineAmount);
 
       // Sort contributors descending
       participantList.sort((a, b) => b.totalAmount - a.totalAmount);
@@ -3398,10 +3837,21 @@
       result.kpis.participants = participantsCount;
       result.kpis.teams = allTeamsList.length;
       result.kpis.solo = soloCount > 0 ? soloCount : 1;
+      result.kpis.pendingOfflineAmount = Math.round(pendingOfflineAmount);
+      result.kpis.pendingOfflineCount = pendingOfflineCount;
       result.topContributors = participantList;
       result.allTeams = allTeamsList;
       result.topTeams = allTeamsList.slice(0, 10);
       result.monthlyProgress = finalMonthlyProgress;
+      result.offlineData = {
+        headers: offlineHeaders,
+        rows: processedOfflineRows,
+        totalAmount: offlineTotalAmount,
+        pendingAmount: pendingOfflineAmount,
+        completedAmount: completedOfflineAmount,
+        pendingCount: pendingOfflineCount,
+        completedCount: completedOfflineCount
+      };
 
       if (rawFiles && rawFiles.fileDate) {
         result.lastUpdated = rawFiles.fileDate;
@@ -3411,6 +3861,11 @@
         result.lastUpdated = '7 novembre 2026';
       }
 
+      let offlineDiagMsg = '';
+      if (processedOfflineRows.length > 0) {
+        offlineDiagMsg = ` Hors ligne : ${pendingOfflineCount} en attente (${formatCurrencyCents(pendingOfflineAmount)}), ${completedOfflineCount} complétée${completedOfflineCount > 1 ? 's' : ''}.`;
+      }
+
       result.diagnostics = {
         totalGiftsCount: parsedGifts ? parsedGifts.length : 0,
         matchedGiftsCount: matchedCount,
@@ -3418,7 +3873,11 @@
         generalGiftsCount: generalGiftsCount,
         totalGiftsAmount: Math.round(totalGiftsSum),
         totalTeamsAmount: teamsTotal,
-        reconciliationMessage: `${matchedCount} dons attribués à ${participantList.length} marcheurs, ${teamGiftsCount} dons directs d'équipe, ${allTeamsList.length} équipes actives.`
+        offlineTotalCount: processedOfflineRows.length,
+        offlinePendingCount: pendingOfflineCount,
+        offlineCompletedCount: completedOfflineCount,
+        offlinePendingAmount: pendingOfflineAmount,
+        reconciliationMessage: `${matchedCount} dons attribués à ${participantList.length} marcheurs, ${teamGiftsCount} dons directs d'équipe, ${allTeamsList.length} équipes actives.${offlineDiagMsg}`
       };
 
       return result;
@@ -3801,6 +4260,17 @@
 
       document.getElementById('kpi-total-formatted').textContent = formatCurrencyK(appState.kpis.totalDonations);
       document.getElementById('kpi-total-exact').textContent = `${formatNumber(appState.kpis.totalDonations)} $ CAD`;
+      let offlineNoteEl = document.getElementById('kpi-offline-note');
+      if (offlineNoteEl) {
+        let pendAmt = (appState.kpis && appState.kpis.pendingOfflineAmount) || 0;
+        if (pendAmt > 0) {
+          offlineNoteEl.style.display = 'block';
+          offlineNoteEl.textContent = `dont ${formatCurrencyExact(pendAmt)} hors ligne en attente`;
+        } else {
+          offlineNoteEl.style.display = 'none';
+          offlineNoteEl.textContent = '';
+        }
+      }
 
       // Overall Campaign Gauge
       document.getElementById('goal-gauge-pct-badge').textContent = `${goalPct.toFixed(1).replace('.', ',')} %`;
@@ -3820,6 +4290,9 @@
 
       // Detailed View tables
       renderDetailedView();
+
+      // Offline Transactions Tracking View & badge
+      renderOfflineView();
     }
 
     function renderSemiGauge(containerId, value, max, size, strokeWidth, color, bgColor, label) {
@@ -4183,9 +4656,212 @@
       activeTab = tab;
       document.getElementById('tab-btn-dashboard').classList.toggle('active', tab === 'dashboard');
       document.getElementById('tab-btn-details').classList.toggle('active', tab === 'details');
+      let offlineBtn = document.getElementById('tab-btn-offline');
+      if (offlineBtn) offlineBtn.classList.toggle('active', tab === 'offline');
       document.getElementById('view-dashboard').style.display = tab === 'dashboard' ? 'flex' : 'none';
       document.getElementById('view-details').style.display = tab === 'details' ? 'flex' : 'none';
+      let offlineView = document.getElementById('view-offline');
+      if (offlineView) offlineView.style.display = tab === 'offline' ? 'flex' : 'none';
       if (tab === 'details') renderDetailedView();
+      if (tab === 'offline') renderOfflineView();
+    }
+
+    function setOfflineFilter(filter) {
+      offlineFilter = filter;
+      ['all', 'pending', 'overdue', 'completed'].forEach(f => {
+        let btn = document.getElementById(`offline-filter-${f}`);
+        if (btn) btn.classList.toggle('active', f === filter);
+      });
+      renderOfflineView();
+    }
+
+    function handleOfflineSearch(val) {
+      offlineSearchQuery = val;
+      let clearBtn = document.getElementById('offline-search-clear');
+      if (clearBtn) clearBtn.style.display = val ? 'block' : 'none';
+      renderOfflineView();
+    }
+
+    function clearOfflineSearch() {
+      offlineSearchQuery = '';
+      let input = document.getElementById('offline-search-input');
+      if (input) input.value = '';
+      let clearBtn = document.getElementById('offline-search-clear');
+      if (clearBtn) clearBtn.style.display = 'none';
+      renderOfflineView();
+    }
+
+    function renderOfflineView() {
+      let thead = document.getElementById('offline-table-thead');
+      let tbody = document.getElementById('offline-table-tbody');
+      if (!thead || !tbody) return;
+
+      let offlineData = (appState && appState.offlineData) ? appState.offlineData : { headers: [], rows: [] };
+      let headers = Array.isArray(offlineData.headers) ? offlineData.headers : [];
+      let rows = Array.isArray(offlineData.rows) ? offlineData.rows : [];
+
+      // Compute dynamic age & overdue (> 21 days = 3 weeks)
+      let totalAmount = 0, pendingAmount = 0, completedAmount = 0, overdueAmount = 0;
+      let pendingCount = 0, completedCount = 0, overdueCount = 0;
+
+      let enriched = rows.map(tx => {
+        let amt = Number(tx.amount || 0);
+        let daysSince = computeDaysSince(tx.dateISO);
+        let isCompleted = tx.status === 'Complété';
+        let isOverdue = !isCompleted && daysSince !== null && daysSince > 21;
+
+        totalAmount += amt;
+        if (isCompleted) {
+          completedCount++;
+          completedAmount += amt;
+        } else {
+          pendingCount++;
+          pendingAmount += amt;
+          if (isOverdue) {
+            overdueCount++;
+            overdueAmount += amt;
+          }
+        }
+        return { ...tx, amount: amt, daysSince, isCompleted, isOverdue };
+      });
+
+      // Update tab badge
+      let badgeEl = document.getElementById('tab-offline-badge');
+      if (badgeEl) {
+        if (pendingCount > 0) {
+          badgeEl.style.display = 'inline-block';
+          badgeEl.textContent = pendingCount;
+          if (overdueCount > 0) {
+            badgeEl.style.background = '#fee2e2';
+            badgeEl.style.color = '#dc2626';
+            badgeEl.title = `${pendingCount} en attente dont ${overdueCount} en retard (> 3 semaines)`;
+          } else {
+            badgeEl.style.background = '#fef3c7';
+            badgeEl.style.color = '#b45309';
+            badgeEl.title = `${pendingCount} transaction${pendingCount > 1 ? 's' : ''} en attente`;
+          }
+        } else {
+          badgeEl.style.display = 'none';
+        }
+      }
+
+      // Update KPI cards
+      let elTotalAmt = document.getElementById('offline-kpi-total-amount');
+      let elTotalCnt = document.getElementById('offline-kpi-total-count');
+      let elPendAmt = document.getElementById('offline-kpi-pending-amount');
+      let elPendCnt = document.getElementById('offline-kpi-pending-count');
+      let elCompAmt = document.getElementById('offline-kpi-completed-amount');
+      let elCompCnt = document.getElementById('offline-kpi-completed-count');
+      let elOverCard = document.getElementById('offline-kpi-overdue-card');
+      let elOverCnt = document.getElementById('offline-kpi-overdue-count');
+      let elOverAmt = document.getElementById('offline-kpi-overdue-amount');
+
+      if (elTotalAmt) elTotalAmt.textContent = formatCurrencyCents(totalAmount);
+      if (elTotalCnt) elTotalCnt.textContent = `${enriched.length} transaction${enriched.length > 1 ? 's' : ''}`;
+      if (elPendAmt) elPendAmt.textContent = formatCurrencyCents(pendingAmount);
+      if (elPendCnt) elPendCnt.textContent = `${pendingCount} transaction${pendingCount > 1 ? 's' : ''} en attente`;
+      if (elCompAmt) elCompAmt.textContent = formatCurrencyCents(completedAmount);
+      if (elCompCnt) elCompCnt.textContent = `${completedCount} incluse${completedCount > 1 ? 's' : ''} dans le rapport 3b`;
+      if (elOverCnt) elOverCnt.textContent = overdueCount;
+      if (elOverAmt) elOverAmt.textContent = `${formatCurrencyCents(overdueAmount)} à suivre`;
+      if (elOverCard) elOverCard.classList.toggle('offline-kpi-alert', overdueCount > 0);
+
+      // Build dynamic header with all Excel columns + Suivi
+      if (headers.length === 0 && enriched.length > 0 && enriched[0].raw) {
+        headers = Object.keys(enriched[0].raw);
+      }
+
+      if (headers.length === 0) {
+        thead.innerHTML = '<tr><th>Transaction hors ligne</th><th style="text-align: center;">Suivi</th></tr>';
+        tbody.innerHTML = '<tr><td colspan="2" style="text-align: center; color: var(--slate-400); padding: 2rem;">Aucune transaction hors ligne enregistrée. Déposez <code>Tx offline.xlsx</code> dans le dossier <code>Offline</code> ou via Options → Charger CSV.</td></tr>';
+        let fc = document.getElementById('offline-footer-count');
+        let fs = document.getElementById('offline-footer-sum');
+        if (fc) fc.textContent = '0 transaction';
+        if (fs) fs.textContent = 'Total affiché : 0,00 $';
+        return;
+      }
+
+      thead.innerHTML = '<tr>' + headers.map(h => {
+        let isAmt = /montant|amount/i.test(h);
+        return `<th style="white-space: nowrap;${isAmt ? ' text-align: right;' : ''}">${escapeHtml(h)}</th>`;
+      }).join('') + '<th style="text-align: center; white-space: nowrap;">Suivi</th></tr>';
+
+      // Filter rows
+      let q = (offlineSearchQuery || '').trim().toLowerCase();
+      let filtered = enriched.filter(tx => {
+        if (offlineFilter === 'pending' && tx.isCompleted) return false;
+        if (offlineFilter === 'completed' && !tx.isCompleted) return false;
+        if (offlineFilter === 'overdue' && !tx.isOverdue) return false;
+        if (q) {
+          let rawVals = tx.raw ? Object.values(tx.raw).join(' ') : '';
+          let hay = `${rawVals} ${tx.status} ${tx.isOverdue ? 'en retard overdue' : ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      let filteredSum = filtered.reduce((acc, tx) => acc + tx.amount, 0);
+      let fc = document.getElementById('offline-footer-count');
+      let fs = document.getElementById('offline-footer-sum');
+      if (fc) fc.textContent = `${filtered.length} transaction${filtered.length > 1 ? 's' : ''} affichée${filtered.length > 1 ? 's' : ''} (sur ${enriched.length})`;
+      if (fs) fs.textContent = `Total affiché : ${formatCurrencyCents(filteredSum)}`;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="${headers.length + 1}" style="text-align: center; color: var(--slate-400); padding: 2rem;">Aucune transaction ne correspond aux filtres sélectionnés.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(tx => {
+        let rowClass = tx.isOverdue ? ' class="offline-row-overdue"' : '';
+        let cells = headers.map(h => {
+          let val = (tx.raw && tx.raw[h] !== undefined && tx.raw[h] !== null) ? tx.raw[h] : '';
+          if (/montant|amount/i.test(h)) {
+            let num = typeof val === 'number' ? val : parseAmount(val);
+            return `<td class="tabular-nums" style="text-align: right; font-weight: 800; white-space: nowrap;">${formatCurrencyCents(num)}</td>`;
+          }
+          if (/^date/i.test(h)) {
+            let dDisplay = tx.dateDisplay || (val ? String(val) : '—');
+            return `<td class="tabular-nums" style="white-space: nowrap;">${escapeHtml(dDisplay)}</td>`;
+          }
+          if (/nom\s*(de\s*l['’])?équipe|équipe|equipe|team/i.test(h)) {
+            return `<td style="font-weight: 700;">${escapeHtml(String(val || '—'))}</td>`;
+          }
+          return `<td>${escapeHtml(String(val === '' ? '—' : val))}</td>`;
+        }).join('');
+
+        let suiviBadge = '';
+        if (tx.isCompleted) {
+          let tip = tx.matchedDate ? `Rapprochée avec le rapport 3b (${tx.matchedDate})` : 'Incluse dans le rapport 3b';
+          suiviBadge = `<span title="${escapeHtml(tip)}" style="display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.18rem 0.55rem; border-radius: 9999px; font-size: 0.68rem; font-weight: 800; background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; white-space: nowrap;">✓ Complété</span>`;
+        } else if (tx.isOverdue) {
+          suiviBadge = `<span title="Non incluse dans le rapport 3b depuis ${tx.daysSince} jours (> 3 semaines)" style="display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.18rem 0.55rem; border-radius: 9999px; font-size: 0.68rem; font-weight: 800; background: #dc2626; color: #ffffff; white-space: nowrap;">⚠ En retard (${tx.daysSince} j)</span>`;
+        } else {
+          let ageLabel = (tx.daysSince !== null && tx.daysSince > 0) ? ` (${tx.daysSince} j)` : '';
+          suiviBadge = `<span title="Ajoutée au total en attendant son entrée dans le rapport 3b" style="display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.18rem 0.55rem; border-radius: 9999px; font-size: 0.68rem; font-weight: 800; background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; white-space: nowrap;">⏳ En attente${ageLabel}</span>`;
+        }
+
+        return `<tr${rowClass}>${cells}<td style="text-align: center;">${suiviBadge}</td></tr>`;
+      }).join('');
+    }
+
+    function exportOfflineCSV() {
+      let offlineData = (appState && appState.offlineData) ? appState.offlineData : { headers: [], rows: [] };
+      let headers = offlineData.headers || [];
+      let rows = offlineData.rows || [];
+      if (rows.length === 0) return;
+
+      let exportRows = rows.map(tx => {
+        let obj = {};
+        headers.forEach(h => {
+          obj[h] = (tx.raw && tx.raw[h] !== undefined && tx.raw[h] !== null) ? tx.raw[h] : '';
+        });
+        let daysSince = computeDaysSince(tx.dateISO);
+        let isOverdue = tx.status !== 'Complété' && daysSince !== null && daysSince > 21;
+        obj['Suivi'] = tx.status === 'Complété' ? 'Complété' : (isOverdue ? 'En retard (> 3 semaines)' : 'En attente');
+        obj['Jours écoulés'] = daysSince !== null ? daysSince : '';
+        return obj;
+      });
+      downloadCSV('relais_pour_la_vie_2027_transactions_hors_ligne.csv', exportRows);
     }
 
     function setChartMode(mode) {
@@ -4415,33 +5091,110 @@
       }
     }
 
+    async function parseOfflineFile(file) {
+      let fn = file.name.toLowerCase();
+      if (fn.endsWith('.xlsx') || fn.endsWith('.xls')) {
+        if (typeof XLSX === 'undefined') {
+          throw new Error("La librairie de lecture Excel (SheetJS) n'est pas encore chargée. Réessayez dans un instant ou utilisez la mise à jour automatique (update_dashboard.py).");
+        }
+        let buf = await file.arrayBuffer();
+        let wb = XLSX.read(buf, { type: 'array', cellDates: true });
+        let ws = wb.Sheets[wb.SheetNames[0]];
+        let matrix = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '', blankrows: false });
+        // Find header row dynamically (skip blank or title rows)
+        let headerIdx = -1;
+        for (let i = 0; i < Math.min(matrix.length, 15); i++) {
+          let nonEmpty = matrix[i].filter(v => String(v).trim() !== '');
+          let joined = nonEmpty.join(' ').toLowerCase();
+          if (nonEmpty.length >= 3 && (joined.includes('date') || joined.includes('équipe') || joined.includes('equipe') || joined.includes('montant'))) {
+            headerIdx = i;
+            break;
+          }
+        }
+        if (headerIdx === -1) headerIdx = 0;
+        let rawHeaders = matrix[headerIdx] || [];
+        let headers = rawHeaders.map(h => String(h || '').trim());
+        while (headers.length > 0 && headers[headers.length - 1] === '') headers.pop();
+        let rows = [];
+        for (let r = headerIdx + 1; r < matrix.length; r++) {
+          let line = matrix[r];
+          if (!line || !line.some(v => v !== null && v !== undefined && String(v).trim() !== '')) continue;
+          let obj = {};
+          headers.forEach((h, cIdx) => {
+            if (!h) return;
+            let val = line[cIdx];
+            if (val instanceof Date && !isNaN(val.getTime())) {
+              let pad = n => String(n).padStart(2, '0');
+              obj[h] = `${val.getFullYear()}-${pad(val.getMonth() + 1)}-${pad(val.getDate())}`;
+            } else {
+              obj[h] = (val === null || val === undefined) ? '' : val;
+            }
+          });
+          rows.push(obj);
+        }
+        return { headers: headers.filter(Boolean), rows };
+      } else {
+        let text = await readFileAsText(file);
+        let parsed = parseCSV(text);
+        let headers = parsed.length > 0 ? Object.keys(parsed[0]) : [];
+        return { headers, rows: parsed };
+      }
+    }
+
     async function handleMultiFilesSelected(files) {
       if (!files || files.length === 0) return;
       document.getElementById('import-error-box').style.display = 'none';
 
-      for (let i = 0; i < files.length; i++) {
-        let f = files[i];
-        let text = await readFileAsText(f);
-        let parsed = parseCSV(text);
-        let detected = detectCSVType(f.name, parsed);
+      try {
+        for (let i = 0; i < files.length; i++) {
+          let f = files[i];
+          let fn = f.name.toLowerCase();
+          if (fn.endsWith('.xlsx') || fn.endsWith('.xls')) {
+            let offlineData = await parseOfflineFile(f);
+            uploadedFiles.offline = { file: f, name: f.name, data: offlineData };
+            continue;
+          }
+          let text = await readFileAsText(f);
+          let parsed = parseCSV(text);
+          let detected = detectCSVType(f.name, parsed);
 
-        if (detected) {
-          uploadedFiles[detected] = { file: f, name: f.name, data: parsed };
-        } else {
-          // If 3 files dropped in order: gifts, participants, teams
-          if (!uploadedFiles.gifts) uploadedFiles.gifts = { file: f, name: f.name, data: parsed };
-          else if (!uploadedFiles.participants) uploadedFiles.participants = { file: f, name: f.name, data: parsed };
-          else if (!uploadedFiles.teams) uploadedFiles.teams = { file: f, name: f.name, data: parsed };
+          if (detected === 'offline') {
+            let headers = parsed.length > 0 ? Object.keys(parsed[0]) : [];
+            uploadedFiles.offline = { file: f, name: f.name, data: { headers, rows: parsed } };
+          } else if (detected) {
+            uploadedFiles[detected] = { file: f, name: f.name, data: parsed };
+          } else {
+            // If 3 files dropped in order: gifts, participants, teams
+            if (!uploadedFiles.gifts) uploadedFiles.gifts = { file: f, name: f.name, data: parsed };
+            else if (!uploadedFiles.participants) uploadedFiles.participants = { file: f, name: f.name, data: parsed };
+            else if (!uploadedFiles.teams) uploadedFiles.teams = { file: f, name: f.name, data: parsed };
+          }
         }
+      } catch (err) {
+        let errBox = document.getElementById('import-error-box');
+        errBox.textContent = err.message || String(err);
+        errBox.style.display = 'block';
       }
       updateImportModalUI();
     }
 
     async function handleSingleFileSelected(file, type) {
       if (!file) return;
-      let text = await readFileAsText(file);
-      let parsed = parseCSV(text);
-      uploadedFiles[type] = { file: file, name: file.name, data: parsed };
+      document.getElementById('import-error-box').style.display = 'none';
+      try {
+        if (type === 'offline') {
+          let offlineData = await parseOfflineFile(file);
+          uploadedFiles.offline = { file: file, name: file.name, data: offlineData };
+        } else {
+          let text = await readFileAsText(file);
+          let parsed = parseCSV(text);
+          uploadedFiles[type] = { file: file, name: file.name, data: parsed };
+        }
+      } catch (err) {
+        let errBox = document.getElementById('import-error-box');
+        errBox.textContent = err.message || String(err);
+        errBox.style.display = 'block';
+      }
       updateImportModalUI();
     }
 
@@ -4455,11 +5208,13 @@
     }
 
     function updateImportModalUI() {
-      ['gifts', 'participants', 'teams'].forEach(type => {
+      ['gifts', 'participants', 'teams', 'offline'].forEach(type => {
         let info = uploadedFiles[type];
         let statusEl = document.getElementById(`slot-status-${type}`);
         let descEl = document.getElementById(`slot-desc-${type}`);
+        if (!statusEl || !descEl) return;
         if (info) {
+          let rowCount = type === 'offline' ? (info.data.rows ? info.data.rows.length : 0) : info.data.length;
           let dateStr = '';
           if (info.file && info.file.lastModified) {
             dateStr = ` · Fichier du ${formatUpdateDate(new Date(info.file.lastModified))}`;
@@ -4467,22 +5222,24 @@
             let nd = extractDateFromFileName(info.name);
             if (nd) dateStr = ` · Fichier du ${formatUpdateDate(nd)}`;
           }
-          statusEl.innerHTML = `<span style="color: var(--emerald-600); font-weight: 800;">✓ Prêt (${info.data.length} lignes)</span>`;
-          descEl.innerHTML = `<strong>${escapeHtml(info.name)}</strong> · ${info.data.length} lignes chargées${dateStr}`;
+          statusEl.innerHTML = `<span style="color: var(--emerald-600); font-weight: 800;">✓ Prêt (${rowCount} lignes)</span>`;
+          descEl.innerHTML = `<strong>${escapeHtml(info.name)}</strong> · ${rowCount} lignes chargées${dateStr}`;
         } else {
           statusEl.innerHTML = `<span style="color: var(--slate-400);">Non sélectionné</span>`;
         }
       });
 
-      let hasAny = !!(uploadedFiles.gifts || uploadedFiles.participants || uploadedFiles.teams);
+      let hasAny = !!(uploadedFiles.gifts || uploadedFiles.participants || uploadedFiles.teams || uploadedFiles.offline);
       document.getElementById('btn-apply-import').disabled = !hasAny;
     }
 
     function clearImportSelection() {
-      uploadedFiles = { gifts: null, participants: null, teams: null };
+      uploadedFiles = { gifts: null, participants: null, teams: null, offline: null };
       document.getElementById('file-input-gifts').value = '';
       document.getElementById('file-input-participants').value = '';
       document.getElementById('file-input-teams').value = '';
+      let offlineInput = document.getElementById('file-input-offline');
+      if (offlineInput) offlineInput.value = '';
       document.getElementById('multi-file-input').value = '';
       updateImportModalUI();
     }
@@ -4492,7 +5249,7 @@
         // Collect timestamps and file names from uploaded files
         let fileTimestamps = [];
         let fileNames = [];
-        ['gifts', 'participants', 'teams'].forEach(type => {
+        ['gifts', 'participants', 'teams', 'offline'].forEach(type => {
           let u = uploadedFiles[type];
           if (u) {
             if (u.file && typeof u.file.lastModified === 'number' && u.file.lastModified > 0) {
@@ -4529,6 +5286,7 @@
           gifts: uploadedFiles.gifts ? uploadedFiles.gifts.data : null,
           participants: uploadedFiles.participants ? uploadedFiles.participants.data : null,
           teams: uploadedFiles.teams ? uploadedFiles.teams.data : null,
+          offline: uploadedFiles.offline ? uploadedFiles.offline.data : null,
           fileDate: formattedLastUpdated
         };
 
